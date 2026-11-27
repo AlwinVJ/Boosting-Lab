@@ -44,15 +44,15 @@ export function MathBlock({
   return (
     <figure
       className={cn(
-        "group relative my-4 border-l-2 border-violet bg-surface/90 px-5 py-4 transition-colors hover:border-violet/90",
-        className
+        "group relative my-4 w-full max-w-full min-w-0 border-l-2 border-violet bg-surface/90 px-4 sm:px-5 py-4 transition-colors hover:border-violet/90",
+        className,
       )}
     >
-      <div className="flex items-center justify-between gap-4">
-        {label && <figcaption className="eyebrow">{label}</figcaption>}
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        {label && <figcaption className="eyebrow break-words">{label}</figcaption>}
         <button
           onClick={handleCopy}
-          className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] text-muted-foreground opacity-60 transition-opacity hover:opacity-100 group-hover:opacity-100"
+          className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] text-muted-foreground opacity-60 transition-opacity hover:opacity-100 group-hover:opacity-100 shrink-0"
           title="Copy LaTeX formula"
           aria-label="Copy LaTeX formula"
         >
@@ -62,15 +62,17 @@ export function MathBlock({
       </div>
 
       <div
-        className="my-2 overflow-x-auto py-2 text-foreground"
+        className="my-2 w-full max-w-full overflow-x-auto py-2 text-foreground"
         dangerouslySetInnerHTML={{ __html: html }}
       />
 
       {terms && terms.length > 0 && (
-        <dl className="mt-3 grid gap-x-6 gap-y-1.5 border-t border-hairline pt-3 text-xs sm:grid-cols-2">
+        <dl className="mt-3 grid gap-x-6 gap-y-1.5 border-t border-hairline pt-3 text-xs sm:grid-cols-2 lg:grid-cols-3">
           {terms.map(([symbol, desc]) => (
             <div key={symbol} className="flex items-baseline gap-2">
-              <dt className="min-w-10 font-mono text-cyan">{symbol}</dt>
+              <dt className="min-w-10 text-cyan shrink-0">
+                <InlineMath formula={symbol} />
+              </dt>
               <dd className="text-muted-foreground">{desc}</dd>
             </div>
           ))}

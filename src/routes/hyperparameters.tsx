@@ -1,7 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ChevronDown, Sliders, Sparkles } from "lucide-react";
-import { Container, PageHero, Pill, SectionHeader, SectionIndex, ChartContainer, Tabs } from "@/components/lab/primitives";
+import {
+  Container,
+  PageHero,
+  Pill,
+  SectionHeader,
+  SectionIndex,
+  ChartContainer,
+  Tabs,
+} from "@/components/lab/primitives";
 import { InlineMath } from "@/components/lab/MathBlock";
 import { LearningRateChart, OverfittingChart } from "@/components/lab/charts";
 import { KeyTakeaway, WarningCallout } from "@/components/lab/PedagogicalComponents";
@@ -12,9 +20,17 @@ export const Route = createFileRoute("/hyperparameters")({
   head: () => ({
     meta: [
       { title: "Hyperparameter Tuning for Boosting — Boosting Lab" },
-      { name: "description", content: "Master hyperparameter tuning for Gradient Boosting and XGBoost: learning rates, tree depth, regularization, GridSearchCV, and Optuna." },
+      {
+        name: "description",
+        content:
+          "Master hyperparameter tuning for Gradient Boosting and XGBoost: learning rates, tree depth, regularization, GridSearchCV, and Optuna.",
+      },
       { property: "og:title", content: "Hyperparameter Tuning for Boosting — Boosting Lab" },
-      { property: "og:description", content: "Comprehensive practical and theoretical guide to tuning boosting hyperparameters." },
+      {
+        property: "og:description",
+        content:
+          "Comprehensive practical and theoretical guide to tuning boosting hyperparameters.",
+      },
     ],
   }),
   component: HyperparametersPage,
@@ -39,8 +55,10 @@ const ALL_PARAMS: HyperparamDef[] = [
     range: "0.005 – 0.3",
     type: "Optimization",
     desc: "Shrinkage factor applied to each tree's contribution before adding to the ensemble.",
-    impact: "Lower values (0.01 – 0.05) yield superior generalization but require proportionally higher n_estimators.",
-    guideline: "Set to 0.05 or 0.02 early in development and pair with early stopping. Do not lower without increasing estimators.",
+    impact:
+      "Lower values (0.01 – 0.05) yield superior generalization but require proportionally higher n_estimators.",
+    guideline:
+      "Set to 0.05 or 0.02 early in development and pair with early stopping. Do not lower without increasing estimators.",
   },
   {
     name: "n_estimators / iterations",
@@ -49,8 +67,10 @@ const ALL_PARAMS: HyperparamDef[] = [
     range: "100 – 5000",
     type: "Capacity",
     desc: "Total number of sequential boosting iterations (trees).",
-    impact: "Too few trees leads to underfitting; too many trees paired with high learning rate causes overfitting.",
-    guideline: "Do not tune in isolation. Fix learning rate small and use early_stopping_rounds on validation loss.",
+    impact:
+      "Too few trees leads to underfitting; too many trees paired with high learning rate causes overfitting.",
+    guideline:
+      "Do not tune in isolation. Fix learning rate small and use early_stopping_rounds on validation loss.",
   },
   {
     name: "max_depth",
@@ -59,8 +79,10 @@ const ALL_PARAMS: HyperparamDef[] = [
     range: "2 – 10",
     type: "Capacity",
     desc: "Maximum depth of individual decision trees. Directly controls feature interaction order.",
-    impact: "Depth d captures interactions between up to d features. Deep trees (d > 8) quickly memorize noise.",
-    guideline: "Start with depth 3 to 5 for tabular datasets. In CatBoost, symmetric trees of depth 6 are standard.",
+    impact:
+      "Depth d captures interactions between up to d features. Deep trees (d > 8) quickly memorize noise.",
+    guideline:
+      "Start with depth 3 to 5 for tabular datasets. In CatBoost, symmetric trees of depth 6 are standard.",
   },
   {
     name: "num_leaves",
@@ -69,8 +91,10 @@ const ALL_PARAMS: HyperparamDef[] = [
     range: "15 – 255",
     type: "Capacity",
     desc: "Maximum number of leaves in leaf-wise tree growth. The primary complexity knob in LightGBM.",
-    impact: "Controls tree capacity directly; num_leaves < 2^(max_depth) prevents excessive depth overfitting.",
-    guideline: "Keep num_leaves around 31–63 for medium tabular data; pair with min_data_in_leaf to prevent small leaves.",
+    impact:
+      "Controls tree capacity directly; num_leaves < 2^(max_depth) prevents excessive depth overfitting.",
+    guideline:
+      "Keep num_leaves around 31–63 for medium tabular data; pair with min_data_in_leaf to prevent small leaves.",
   },
   {
     name: "min_child_weight / min_child_samples",
@@ -80,7 +104,8 @@ const ALL_PARAMS: HyperparamDef[] = [
     type: "Regularization",
     desc: "Minimum sum of instance weight (Hessian) or sample count needed in a leaf node.",
     impact: "Higher values prevent trees from splitting down to single outlier instances.",
-    guideline: "In imbalanced classification, increase to 3–10 in XGBoost to avoid creating leaves dominated by rare noise.",
+    guideline:
+      "In imbalanced classification, increase to 3–10 in XGBoost to avoid creating leaves dominated by rare noise.",
   },
   {
     name: "gamma (γ / min_split_loss)",
@@ -90,7 +115,8 @@ const ALL_PARAMS: HyperparamDef[] = [
     type: "Regularization",
     desc: "Minimum loss reduction required to make a further partition on a leaf node.",
     impact: "Acts as an explicit pruning threshold. Splits yielding gain < γ are pruned.",
-    guideline: "Start at 0; increase to 0.1–1.0 if training loss drops much faster than validation loss.",
+    guideline:
+      "Start at 0; increase to 0.1–1.0 if training loss drops much faster than validation loss.",
   },
   {
     name: "subsample",
@@ -99,7 +125,8 @@ const ALL_PARAMS: HyperparamDef[] = [
     range: "0.5 – 1.0",
     type: "Sampling",
     desc: "Fraction of observations randomly sampled (without replacement) to train each tree.",
-    impact: "Values < 1.0 introduce stochasticity (Stochastic Gradient Boosting), reducing variance and speeding up runtime.",
+    impact:
+      "Values < 1.0 introduce stochasticity (Stochastic Gradient Boosting), reducing variance and speeding up runtime.",
     guideline: "A value of 0.8 is standard practice across Kaggle and production pipelines.",
   },
   {
@@ -109,8 +136,10 @@ const ALL_PARAMS: HyperparamDef[] = [
     range: "0.4 – 1.0",
     type: "Sampling",
     desc: "Subsample ratio of features (columns) when constructing each tree.",
-    impact: "Prevents a few dominant features from dictating every single tree split, encouraging ensemble diversity.",
-    guideline: "Values between 0.6 and 0.8 improve test stability significantly on datasets with > 20 features.",
+    impact:
+      "Prevents a few dominant features from dictating every single tree split, encouraging ensemble diversity.",
+    guideline:
+      "Values between 0.6 and 0.8 improve test stability significantly on datasets with > 20 features.",
   },
   {
     name: "reg_alpha (L1) & reg_lambda (L2)",
@@ -119,8 +148,10 @@ const ALL_PARAMS: HyperparamDef[] = [
     range: "0.0 – 10.0",
     type: "Regularization",
     desc: "L1 and L2 penalty coefficients on leaf weights.",
-    impact: "reg_alpha encourages sparsity (zeroing leaf weights); reg_lambda smooths extreme weights toward zero.",
-    guideline: "Increase reg_lambda (e.g. 2–10) when predictions have high variance or in collinear feature sets.",
+    impact:
+      "reg_alpha encourages sparsity (zeroing leaf weights); reg_lambda smooths extreme weights toward zero.",
+    guideline:
+      "Increase reg_lambda (e.g. 2–10) when predictions have high variance or in collinear feature sets.",
   },
   {
     name: "l2_leaf_reg",
@@ -129,8 +160,10 @@ const ALL_PARAMS: HyperparamDef[] = [
     range: "1.0 – 10.0",
     type: "Regularization",
     desc: "L2 regularization term of the cost function on symmetric tree leaves.",
-    impact: "Penalizes large leaf values, regularizing leaf outputs and reducing variance in predictions.",
-    guideline: "Defaults are very strong in CatBoost (3.0); tune within 2.0–8.0 on noisy tabular datasets.",
+    impact:
+      "Penalizes large leaf values, regularizing leaf outputs and reducing variance in predictions.",
+    guideline:
+      "Defaults are very strong in CatBoost (3.0); tune within 2.0–8.0 on noisy tabular datasets.",
   },
 ];
 
@@ -149,7 +182,7 @@ function HyperparametersPage() {
   const [tuningTab, setTuningTab] = useState("grid");
 
   const filteredParams = ALL_PARAMS.filter(
-    (p) => filter === "All" || p.algo === filter || p.algo === "Both" || p.algo === "All"
+    (p) => filter === "All" || p.algo === filter || p.algo === "Both" || p.algo === "All",
   );
 
   return (
@@ -170,7 +203,7 @@ function HyperparametersPage() {
           title="The Systematic Tuning Protocol"
           description="Do not run brute-force GridSearch over 10 parameters simultaneously: the Cartesian explosion is prohibitively expensive and sub-optimal."
         />
-        <div className="max-w-4xl space-y-6 md:ml-[136px]">
+        <div className="doc-section-content space-y-6">
           <KeyTakeaway
             title="The Recommended 4-Stage Tuning Pipeline"
             points={[
@@ -192,7 +225,7 @@ function HyperparametersPage() {
           title="Boosting Hyperparameters Directory"
           description="Filter and inspect each parameter's mathematical role, default values, and impact on under/overfitting."
         />
-        <div className="max-w-4xl md:ml-[136px]">
+        <div className="doc-section-content">
           <div className="mb-6 flex flex-wrap gap-2">
             {["All", "XGBoost", "LightGBM", "CatBoost", "GBM"].map((tab) => (
               <button
@@ -202,7 +235,7 @@ function HyperparametersPage() {
                   "rounded px-3 py-1 font-mono text-xs transition-colors",
                   filter === tab
                     ? "bg-violet text-primary-foreground font-semibold"
-                    : "border border-hairline text-muted-foreground hover:text-foreground"
+                    : "border border-hairline text-muted-foreground hover:text-foreground",
                 )}
               >
                 {tab}
@@ -234,7 +267,7 @@ function HyperparametersPage() {
                         size={16}
                         className={cn(
                           "text-muted-foreground transition-transform",
-                          isOpen && "rotate-180 text-violet"
+                          isOpen && "rotate-180 text-violet",
                         )}
                       />
                     </div>
@@ -245,10 +278,14 @@ function HyperparametersPage() {
                       <div>
                         <div className="font-mono text-muted-foreground">Description:</div>
                         <p className="mt-1 text-foreground leading-relaxed">{p.desc}</p>
-                        <div className="mt-3 font-mono text-cyan">Typical Search Range: {p.range}</div>
+                        <div className="mt-3 font-mono text-cyan">
+                          Typical Search Range: {p.range}
+                        </div>
                       </div>
                       <div>
-                        <div className="font-mono text-muted-foreground">Practical Impact & Tuning Rule:</div>
+                        <div className="font-mono text-muted-foreground">
+                          Practical Impact & Tuning Rule:
+                        </div>
                         <p className="mt-1 text-foreground leading-relaxed">{p.impact}</p>
                         <div className="mt-2 rounded bg-background/50 p-2 text-lime font-mono">
                           Tip: {p.guideline}
@@ -271,7 +308,7 @@ function HyperparametersPage() {
           title="Critical Hyperparameter Interactions"
           description="Hyperparameters in boosting do not act in isolation. Understanding their paired interactions is key to mastering tuning."
         />
-        <div className="grid gap-8 md:ml-[136px] lg:grid-cols-2">
+        <div className="doc-section-content grid gap-8 lg:grid-cols-2">
           <ChartContainer
             title="Interaction: Learning Rate × n_estimators"
             subtitle="Validation loss trajectories under different shrinkage factors"
@@ -295,27 +332,36 @@ function HyperparametersPage() {
           eyebrow="Tooling & Strategy"
           title="Grid vs. Random vs. Bayesian Search"
         />
-        <div className="max-w-4xl space-y-4 md:ml-[136px]">
+        <div className="doc-section-content space-y-4">
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded border border-hairline bg-surface p-5">
               <div className="font-display text-base font-semibold">GridSearchCV</div>
               <div className="mt-1 font-mono text-[11px] text-orange">Exhaustive / Inefficient</div>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                Evaluates every combination on a grid. Suffers severely from the curse of dimensionality. If 5 parameters have 4 values each, that is 4⁵ = 1,024 model fits.
+                Evaluates every combination on a grid. Suffers severely from the curse of
+                dimensionality. If 5 parameters have 4 values each, that is 4⁵ = 1,024 model fits.
               </p>
             </div>
             <div className="rounded border border-hairline bg-surface p-5">
               <div className="font-display text-base font-semibold">RandomizedSearchCV</div>
               <div className="mt-1 font-mono text-[11px] text-cyan">Stochastic / Effective</div>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                Samples N random configurations from continuous probability distributions. Bergstra & Bengio showed it explores continuous spaces vastly better than grid search with 1/10th the compute.
+                Samples N random configurations from continuous probability distributions. Bergstra
+                & Bengio showed it explores continuous spaces vastly better than grid search with
+                1/10th the compute.
               </p>
             </div>
             <div className="rounded border border-hairline bg-surface p-5">
-              <div className="font-display text-base font-semibold">Bayesian (Optuna / Hyperopt)</div>
-              <div className="mt-1 font-mono text-[11px] text-lime">Adaptive / State of the Art</div>
+              <div className="font-display text-base font-semibold">
+                Bayesian (Optuna / Hyperopt)
+              </div>
+              <div className="mt-1 font-mono text-[11px] text-lime">
+                Adaptive / State of the Art
+              </div>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                Builds a surrogate model (Tree-structured Parzen Estimator) of the objective function. Focuses future trial evaluations in promising regions of the hyperparameter space.
+                Builds a surrogate model (Tree-structured Parzen Estimator) of the objective
+                function. Focuses future trial evaluations in promising regions of the
+                hyperparameter space.
               </p>
             </div>
           </div>
@@ -330,7 +376,7 @@ function HyperparametersPage() {
           title="Practical Hyperparameter Tuning Progression"
           description="Complete, leak-proof Python implementations progressing from baseline GridSearchCV through RandomizedSearchCV to advanced Bayesian Optimization with Optuna."
         />
-        <div className="max-w-4xl space-y-6 md:ml-[136px]">
+        <div className="doc-section-content space-y-6">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <Tabs
               tabs={[
@@ -342,7 +388,8 @@ function HyperparametersPage() {
               onChange={setTuningTab}
             />
             <span className="text-xs font-mono text-muted-foreground">
-              Reference: <code className="text-cyan">python python/05_hyperparameter_tuning_workflow.py</code>
+              Reference:{" "}
+              <code className="text-cyan">python python/05_hyperparameter_tuning_workflow.py</code>
             </span>
           </div>
 
@@ -354,7 +401,7 @@ function HyperparametersPage() {
                   <span className="text-cyan">Scikit-Learn 1.4+</span>
                 </div>
                 <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground">
-{`import numpy as np
+                  {`import numpy as np
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split, StratifiedKFold, GridSearchCV
 from sklearn.pipeline import Pipeline
@@ -415,9 +462,19 @@ print(f"Final Test ROC-AUC:    {test_auc:.4f}")`}
               </div>
 
               <div className="panel p-4 space-y-2 border-hairline/80 text-xs">
-                <div className="font-semibold text-orange">Why the Pipeline Wrapper is Mathematically Mandatory</div>
+                <div className="font-semibold text-orange">
+                  Why the Pipeline Wrapper is Mathematically Mandatory
+                </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  If you scale features or compute categorical target statistics across the entire dataset before calling <code className="text-foreground">GridSearchCV</code>, your validation folds leak test statistics into the training process, causing artificially optimistic CV scores. The Scikit-Learn <code className="text-cyan">Pipeline</code> ensures that <code className="text-foreground">fit_transform()</code> runs exclusively on the <InlineMath formula="K-1" /> training folds and <code className="text-foreground">transform()</code> is applied to the held-out validation fold.
+                  If you scale features or compute categorical target statistics across the entire
+                  dataset before calling <code className="text-foreground">GridSearchCV</code>, your
+                  validation folds leak test statistics into the training process, causing
+                  artificially optimistic CV scores. The Scikit-Learn{" "}
+                  <code className="text-cyan">Pipeline</code> ensures that{" "}
+                  <code className="text-foreground">fit_transform()</code> runs exclusively on the{" "}
+                  <InlineMath formula="K-1" /> training folds and{" "}
+                  <code className="text-foreground">transform()</code> is applied to the held-out
+                  validation fold.
                 </p>
               </div>
             </div>
@@ -431,7 +488,7 @@ print(f"Final Test ROC-AUC:    {test_auc:.4f}")`}
                   <span className="text-cyan">Scikit-Learn 1.4+ · SciPy</span>
                 </div>
                 <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground">
-{`from scipy.stats import uniform, randint
+                  {`from scipy.stats import uniform, randint
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split, StratifiedKFold, RandomizedSearchCV
 from sklearn.pipeline import Pipeline
@@ -481,9 +538,17 @@ print(f"Test ROC-AUC:    {test_auc:.4f}")`}
               </div>
 
               <div className="panel p-4 space-y-2 border-hairline/80 text-xs">
-                <div className="font-semibold text-cyan">The Bergstra & Bengio (2012) Advantage</div>
+                <div className="font-semibold text-cyan">
+                  The Bergstra & Bengio (2012) Advantage
+                </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  In gradient boosting, parameters have vastly unequal effective dimensionality: <code className="text-foreground">learning_rate</code> and <code className="text-foreground">max_depth</code> impact loss far more than minor subsampling tweaks. In a 3×3 grid of 9 evaluations, only 3 distinct learning rates are ever tested. Randomized search with 9 iterations tests 9 distinct learning rates, providing triple the coverage on the most influential dimension for the exact same compute budget.
+                  In gradient boosting, parameters have vastly unequal effective dimensionality:{" "}
+                  <code className="text-foreground">learning_rate</code> and{" "}
+                  <code className="text-foreground">max_depth</code> impact loss far more than minor
+                  subsampling tweaks. In a 3×3 grid of 9 evaluations, only 3 distinct learning rates
+                  are ever tested. Randomized search with 9 iterations tests 9 distinct learning
+                  rates, providing triple the coverage on the most influential dimension for the
+                  exact same compute budget.
                 </p>
               </div>
             </div>
@@ -497,7 +562,7 @@ print(f"Test ROC-AUC:    {test_auc:.4f}")`}
                   <span className="text-cyan">Optuna &gt;= 3.5.0 · XGBoost</span>
                 </div>
                 <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground">
-{`import optuna
+                  {`import optuna
 import xgboost as xgb
 import numpy as np
 from sklearn.datasets import make_classification
@@ -563,31 +628,59 @@ print(f"Final Held-Out Test ROC-AUC: {roc_auc_score(y_test, test_proba):.4f}")`}
               </div>
 
               <div className="panel p-4 space-y-2 border-hairline/80 text-xs">
-                <div className="font-semibold text-lime">Bayesian TPE: Balancing Exploration vs Exploitation</div>
+                <div className="font-semibold text-lime">
+                  Bayesian TPE: Balancing Exploration vs Exploitation
+                </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Unlike passive grid or random search, Optuna builds a probability model <InlineMath formula="p(\theta | y)" /> mapping hyperparameter choices to metric performance using Tree-structured Parzen Estimators. It dynamically divides past trials into superior and inferior groups, proposing next configurations that maximize Expected Improvement (EI).
+                  Unlike passive grid or random search, Optuna builds a probability model{" "}
+                  <InlineMath formula="p(\theta | y)" /> mapping hyperparameter choices to metric
+                  performance using Tree-structured Parzen Estimators. It dynamically divides past
+                  trials into superior and inferior groups, proposing next configurations that
+                  maximize Expected Improvement (EI).
                 </p>
               </div>
             </div>
           )}
 
           <div className="panel p-5 space-y-3">
-            <h4 className="text-sm font-semibold text-foreground">Strategic Comparison: When to Use Each Technique</h4>
+            <h4 className="text-sm font-semibold text-foreground">
+              Strategic Comparison: When to Use Each Technique
+            </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div className="p-3 rounded bg-surface-2/60 border border-hairline/60 space-y-1.5">
                 <div className="font-mono font-bold text-orange">GridSearchCV</div>
-                <p className="text-muted-foreground"><strong>Best for:</strong> Narrow, discrete choices with known discrete anchors (e.g. comparing <code className="text-foreground">loss=['log_loss', 'exponential']</code> or 2 specific depths).</p>
-                <p className="text-muted-foreground"><strong>Limitation:</strong> Combinatorial explosion; useless for fine-tuning continuous learning rates or regularizers.</p>
+                <p className="text-muted-foreground">
+                  <strong>Best for:</strong> Narrow, discrete choices with known discrete anchors
+                  (e.g. comparing{" "}
+                  <code className="text-foreground">loss=['log_loss', 'exponential']</code> or 2
+                  specific depths).
+                </p>
+                <p className="text-muted-foreground">
+                  <strong>Limitation:</strong> Combinatorial explosion; useless for fine-tuning
+                  continuous learning rates or regularizers.
+                </p>
               </div>
               <div className="p-3 rounded bg-surface-2/60 border border-hairline/60 space-y-1.5">
                 <div className="font-mono font-bold text-cyan">RandomizedSearchCV</div>
-                <p className="text-muted-foreground"><strong>Best for:</strong> Medium search spaces (4–8 hyperparameters) with continuous distributions. Fast baseline within 20–50 trials.</p>
-                <p className="text-muted-foreground"><strong>Limitation:</strong> Uninformed trials; does not learn from prior successful or failing configurations.</p>
+                <p className="text-muted-foreground">
+                  <strong>Best for:</strong> Medium search spaces (4–8 hyperparameters) with
+                  continuous distributions. Fast baseline within 20–50 trials.
+                </p>
+                <p className="text-muted-foreground">
+                  <strong>Limitation:</strong> Uninformed trials; does not learn from prior
+                  successful or failing configurations.
+                </p>
               </div>
               <div className="p-3 rounded bg-surface-2/60 border border-hairline/60 space-y-1.5">
                 <div className="font-mono font-bold text-lime">Bayesian (Optuna)</div>
-                <p className="text-muted-foreground"><strong>Best for:</strong> Complex high-dimensional parameter spaces (8+ hyperparameters) and expensive model evaluations.</p>
-                <p className="text-muted-foreground"><strong>Limitation:</strong> Sequential evaluation overhead; requires careful setting of objective metric and early stopping patience.</p>
+                <p className="text-muted-foreground">
+                  <strong>Best for:</strong> Complex high-dimensional parameter spaces (8+
+                  hyperparameters) and expensive model evaluations.
+                </p>
+                <p className="text-muted-foreground">
+                  <strong>Limitation:</strong> Sequential evaluation overhead; requires careful
+                  setting of objective metric and early stopping patience.
+                </p>
               </div>
             </div>
           </div>
@@ -595,19 +688,15 @@ print(f"Final Held-Out Test ROC-AUC: {roc_auc_score(y_test, test_proba):.4f}")`}
       </Container>
 
       <Container className="pb-24">
-        <SectionHeader
-          id="quiz"
-          index="06"
-          eyebrow="Assessment"
-          title="Knowledge Check"
-        />
-        <div className="max-w-4xl md:ml-[136px]">
+        <SectionHeader id="quiz" index="06" eyebrow="Assessment" title="Knowledge Check" />
+        <div className="doc-section-content">
           <QuizBlock
             title="Hyperparameter Tuning Quiz"
             questions={[
               {
                 id: "q1",
-                question: "What is the primary danger of using a very small learning rate (e.g., 0.001) with too few estimators (e.g., n_estimators=50)?",
+                question:
+                  "What is the primary danger of using a very small learning rate (e.g., 0.001) with too few estimators (e.g., n_estimators=50)?",
                 options: [
                   "Severe catastrophic overfitting",
                   "Underfitting: the ensemble has taken 50 tiny steps and has not had enough iterations to reach the optimal loss valley",
@@ -615,11 +704,13 @@ print(f"Final Held-Out Test ROC-AUC: {roc_auc_score(y_test, test_proba):.4f}")`}
                   "The algorithm reverts to random guessing",
                 ],
                 correctIndex: 1,
-                explanation: "With a tiny shrinkage factor (0.001), 50 trees will barely nudge predictions away from the initial constant. Learning rate and n_estimators are inversely linked: lowering the learning rate requires a proportional increase in n_estimators.",
+                explanation:
+                  "With a tiny shrinkage factor (0.001), 50 trees will barely nudge predictions away from the initial constant. Learning rate and n_estimators are inversely linked: lowering the learning rate requires a proportional increase in n_estimators.",
               },
               {
                 id: "q2",
-                question: "Why is RandomizedSearchCV almost always preferred over GridSearchCV when tuning 6 or more boosting parameters?",
+                question:
+                  "Why is RandomizedSearchCV almost always preferred over GridSearchCV when tuning 6 or more boosting parameters?",
                 options: [
                   "GridSearchCV cannot handle floating-point parameters",
                   "RandomizedSearchCV tests unique values across continuous dimensions rather than wasting evaluations testing identical coordinates on unimportant dimensions",
@@ -627,11 +718,13 @@ print(f"Final Held-Out Test ROC-AUC: {roc_auc_score(y_test, test_proba):.4f}")`}
                   "RandomizedSearchCV guarantees finding the global optimum",
                 ],
                 correctIndex: 1,
-                explanation: "In any machine learning model, some parameters are far more influential than others (e.g. learning_rate and depth vs reg_alpha). Grid search wastes dozens of trials repeating identical values of the important parameters, while random search explores distinct values on every single trial.",
+                explanation:
+                  "In any machine learning model, some parameters are far more influential than others (e.g. learning_rate and depth vs reg_alpha). Grid search wastes dozens of trials repeating identical values of the important parameters, while random search explores distinct values on every single trial.",
               },
               {
                 id: "q3",
-                question: "Which parameter should be tuned first when an XGBoost model exhibits severe overfitting (100% train accuracy, 75% validation accuracy)?",
+                question:
+                  "Which parameter should be tuned first when an XGBoost model exhibits severe overfitting (100% train accuracy, 75% validation accuracy)?",
                 options: [
                   "Increase learning rate to 0.5",
                   "Reduce max_depth (e.g. from 8 down to 3 or 4) and increase min_child_weight",
@@ -639,7 +732,8 @@ print(f"Final Held-Out Test ROC-AUC: {roc_auc_score(y_test, test_proba):.4f}")`}
                   "Disable subsampling",
                 ],
                 correctIndex: 1,
-                explanation: "Deep trees allow complex multi-variable interactions that memorize individual noisy instances. Restricting max_depth and increasing min_child_weight directly constrains tree capacity and eliminates brittle, low-sample leaf partitions.",
+                explanation:
+                  "Deep trees allow complex multi-variable interactions that memorize individual noisy instances. Restricting max_depth and increasing min_child_weight directly constrains tree capacity and eliminates brittle, low-sample leaf partitions.",
               },
             ]}
           />

@@ -51,7 +51,7 @@ export function QuizBlock({
 
   const totalAnswered = Object.keys(submitted).length;
   const totalCorrect = questions.filter(
-    (q) => submitted[q.id] && selectedAnswers[q.id] === q.correctIndex
+    (q) => submitted[q.id] && selectedAnswers[q.id] === q.correctIndex,
   ).length;
 
   return (
@@ -62,9 +62,7 @@ export function QuizBlock({
             <HelpCircle size={16} className="text-violet" />
             <h3 className="font-display text-base font-semibold">{title}</h3>
           </div>
-          {description && (
-            <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-          )}
+          {description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
         </div>
         {totalAnswered > 0 && (
           <div className="font-mono text-xs">
@@ -72,7 +70,7 @@ export function QuizBlock({
             <span
               className={cn(
                 "font-semibold",
-                totalCorrect === questions.length ? "text-lime" : "text-cyan"
+                totalCorrect === questions.length ? "text-lime" : "text-cyan",
               )}
             >
               {totalCorrect}/{questions.length}
@@ -120,7 +118,7 @@ export function QuizBlock({
                       onClick={() => handleSelect(q.id, optIdx)}
                       className={cn(
                         "flex w-full items-center justify-between rounded border px-4 py-3 text-left text-sm transition-all",
-                        optionBorder
+                        optionBorder,
                       )}
                     >
                       <div className="flex items-center gap-3">
@@ -129,12 +127,8 @@ export function QuizBlock({
                         </span>
                         <span>{option}</span>
                       </div>
-                      {isThisCorrect && (
-                        <CheckCircle2 size={16} className="shrink-0 text-lime" />
-                      )}
-                      {isThisWrong && (
-                        <XCircle size={16} className="shrink-0 text-orange" />
-                      )}
+                      {isThisCorrect && <CheckCircle2 size={16} className="shrink-0 text-lime" />}
+                      {isThisWrong && <XCircle size={16} className="shrink-0 text-orange" />}
                     </button>
                   );
                 })}
@@ -148,9 +142,7 @@ export function QuizBlock({
                     onClick={() => handleSubmit(q.id)}
                     className={cn(
                       "rounded bg-primary px-4 py-1.5 font-mono text-xs font-medium text-primary-foreground transition-opacity",
-                      selected === undefined
-                        ? "cursor-not-allowed opacity-40"
-                        : "hover:opacity-90"
+                      selected === undefined ? "cursor-not-allowed opacity-40" : "hover:opacity-90",
                     )}
                   >
                     Check Answer
@@ -173,7 +165,7 @@ export function QuizBlock({
                     "mt-4 rounded border p-4 text-xs leading-relaxed sm:ml-9",
                     isCorrect
                       ? "border-lime/30 bg-lime/5 text-muted-foreground"
-                      : "border-orange/30 bg-orange/5 text-muted-foreground"
+                      : "border-orange/30 bg-orange/5 text-muted-foreground",
                   )}
                 >
                   <div className="flex items-center gap-1.5 font-mono font-semibold uppercase tracking-wider">

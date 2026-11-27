@@ -51,9 +51,9 @@ export function NavigationBar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-4 px-5">
-        <div className="flex items-center gap-6">
+    <header className="sticky top-0 z-50 w-full border-b border-hairline bg-background/85 backdrop-blur-md">
+      <div className="mx-auto flex h-14 w-full max-w-[1640px] items-center justify-between gap-4 px-3.5 sm:px-5 md:px-6 lg:px-8 xl:px-10">
+        <div className="flex shrink-0 items-center gap-6">
           <Logo />
 
           {/* Curriculum Dropdown on Desktop */}
@@ -83,9 +83,7 @@ export function NavigationBar() {
                       onClick={() => setCurriculumOpen(false)}
                       className="group flex items-start gap-3 rounded p-2 text-left transition-colors hover:bg-surface-2"
                     >
-                      <span className="mt-0.5 font-mono text-xs text-violet">
-                        {m.number}
-                      </span>
+                      <span className="mt-0.5 font-mono text-xs text-violet">{m.number}</span>
                       <div>
                         <div className="text-xs font-medium text-foreground group-hover:text-violet">
                           {m.title}
@@ -103,13 +101,13 @@ export function NavigationBar() {
         </div>
 
         {/* Primary Desktop Navigation */}
-        <nav className="hidden items-center gap-1 lg:flex overflow-x-auto">
+        <nav className="hidden min-w-0 max-w-full items-center gap-0.5 xl:gap-1 lg:flex overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           {NAV_ITEMS.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
-              className="relative whitespace-nowrap px-2.5 py-4 text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:after:absolute data-[status=active]:after:inset-x-2.5 data-[status=active]:after:bottom-0 data-[status=active]:after:h-px data-[status=active]:after:bg-violet"
+              className="relative shrink-0 whitespace-nowrap px-2 xl:px-2.5 py-4 text-[11.5px] xl:text-[12px] font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:after:absolute data-[status=active]:after:inset-x-2 xl:data-[status=active]:after:inset-x-2.5 data-[status=active]:after:bottom-0 data-[status=active]:after:h-px data-[status=active]:after:bg-violet"
             >
               {n.label}
             </Link>
@@ -117,7 +115,7 @@ export function NavigationBar() {
         </nav>
 
         {/* Mobile Hamburger */}
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex shrink-0 items-center gap-3 lg:hidden">
           <button
             className="p-1.5 text-muted-foreground hover:text-foreground"
             onClick={() => setMobileOpen((o) => !o)}

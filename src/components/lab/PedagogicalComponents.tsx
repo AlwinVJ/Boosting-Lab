@@ -29,9 +29,7 @@ export function DerivationStep({
         <h4 className="font-display text-base font-semibold">{title}</h4>
       </div>
 
-      <div className="mt-3 text-sm leading-relaxed text-muted-foreground">
-        {children}
-      </div>
+      <div className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
 
       {formula && (
         <MathBlock formula={formula} terms={terms} note={note} className="my-3 bg-surface-2/60" />
@@ -52,12 +50,7 @@ interface WorkedExampleProps {
   conclusion?: string;
 }
 
-export function WorkedExample({
-  title,
-  description,
-  steps,
-  conclusion,
-}: WorkedExampleProps) {
+export function WorkedExample({ title, description, steps, conclusion }: WorkedExampleProps) {
   return (
     <div className="my-8 rounded border border-hairline bg-surface p-6">
       <div className="flex items-center gap-2 border-b border-hairline pb-4">
@@ -70,10 +63,7 @@ export function WorkedExample({
 
       <div className="mt-5 space-y-4">
         {steps.map((s, idx) => (
-          <div
-            key={idx}
-            className="rounded border border-hairline/60 bg-surface-2/40 p-4 text-sm"
-          >
+          <div key={idx} className="rounded border border-hairline/60 bg-surface-2/40 p-4 text-sm">
             <div className="flex items-center gap-2 font-mono text-xs text-cyan">
               <span>Step {idx + 1}:</span>
               <span className="font-sans font-medium text-foreground">{s.label}</span>
@@ -90,9 +80,7 @@ export function WorkedExample({
               </div>
             )}
             {s.explanation && (
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                {s.explanation}
-              </p>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{s.explanation}</p>
             )}
           </div>
         ))}
@@ -124,14 +112,10 @@ export function KeyTakeaway({
     <div className="my-6 rounded border-l-4 border-l-lime border-y border-r border-hairline bg-surface/80 p-5">
       <div className="flex items-center gap-2 text-lime">
         <Lightbulb size={16} />
-        <h5 className="font-display text-sm font-semibold uppercase tracking-wider">
-          {title}
-        </h5>
+        <h5 className="font-display text-sm font-semibold uppercase tracking-wider">{title}</h5>
       </div>
       {children && (
-        <div className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {children}
-        </div>
+        <div className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</div>
       )}
       {points && points.length > 0 && (
         <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
@@ -158,13 +142,9 @@ export function WarningCallout({
     <div className="my-6 rounded border-l-4 border-l-orange border-y border-r border-hairline bg-orange/5 p-5">
       <div className="flex items-center gap-2 text-orange">
         <AlertTriangle size={16} />
-        <h5 className="font-display text-sm font-semibold uppercase tracking-wider">
-          {title}
-        </h5>
+        <h5 className="font-display text-sm font-semibold uppercase tracking-wider">{title}</h5>
       </div>
-      <div className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        {children}
-      </div>
+      <div className="mt-2 text-sm leading-relaxed text-muted-foreground">{children}</div>
     </div>
   );
 }

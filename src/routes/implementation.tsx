@@ -1,7 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { CodeBlock, ConsoleOutput } from "@/components/lab/CodeBlock";
-import { Container, DatasetPreview, MetricCard, PageHero, Pill, SectionHeader, SectionIndex, Tabs, ComparisonTable } from "@/components/lab/primitives";
+import {
+  Container,
+  DatasetPreview,
+  MetricCard,
+  PageHero,
+  Pill,
+  SectionHeader,
+  SectionIndex,
+  Tabs,
+  ComparisonTable,
+} from "@/components/lab/primitives";
 import { CREDIT_SAMPLE, FEATURES } from "@/data/content";
 import { FeatureImportanceChart } from "@/components/lab/charts";
 import { KeyTakeaway, WarningCallout } from "@/components/lab/PedagogicalComponents";
@@ -12,9 +22,17 @@ export const Route = createFileRoute("/implementation")({
   head: () => ({
     meta: [
       { title: "Module 06: Practical Implementation Lab — Boosting Lab" },
-      { name: "description", content: "End-to-end Python boosting lab: preprocessing, multi-model implementations, evaluation metrics, and SHAP feature importance." },
+      {
+        name: "description",
+        content:
+          "End-to-end Python boosting lab: preprocessing, multi-model implementations, evaluation metrics, and SHAP feature importance.",
+      },
       { property: "og:title", content: "Practical Implementation Lab — Boosting Lab" },
-      { property: "og:description", content: "Hands-on implementation guide for AdaBoost, GBM, XGBoost, LightGBM, and CatBoost in Python." },
+      {
+        property: "og:description",
+        content:
+          "Hands-on implementation guide for AdaBoost, GBM, XGBoost, LightGBM, and CatBoost in Python.",
+      },
     ],
   }),
   component: ImplementationPage,
@@ -43,7 +61,9 @@ from sklearn.metrics import roc_auc_score, accuracy_score
 
 # 1. Dataset & stratified split
 X, y = make_classification(n_samples=1200, n_features=10, random_state=42)
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y
+)
 
 # 2. Base weak learner: decision stump (max_depth=1)
 base_stump = DecisionTreeClassifier(max_depth=1, random_state=42)
@@ -60,9 +80,20 @@ model.fit(X_train, y_train)
 # 4. Out-of-sample evaluation
 y_proba = model.predict_proba(X_test)[:, 1]
 print("AdaBoost Test ROC-AUC:", roc_auc_score(y_test, y_proba))
-print("AdaBoost Test Accuracy:", accuracy_score(y_test, model.predict(X_test)))`,
-    out: ["Fitting 150 decision stumps...", "Estimator weights range: 0.12 - 0.74", "Test ROC-AUC: 0.8642"],
-    metrics: [["Accuracy", "0.83"], ["ROC-AUC", "0.86"], ["Fit Time", "0.8 s"]],
+print(
+    "AdaBoost Test Accuracy:",
+    accuracy_score(y_test, model.predict(X_test)),
+)`,
+    out: [
+      "Fitting 150 decision stumps...",
+      "Estimator weights range: 0.12 - 0.74",
+      "Test ROC-AUC: 0.8642",
+    ],
+    metrics: [
+      ["Accuracy", "0.83"],
+      ["ROC-AUC", "0.86"],
+      ["Fit Time", "0.8 s"],
+    ],
     strengths: "Fast baseline with simple decision stumps; minimal hyperparameter tuning required.",
   },
   gbm: {
@@ -75,7 +106,9 @@ from sklearn.metrics import roc_auc_score, accuracy_score
 
 # 1. Dataset & stratified split
 X, y = make_classification(n_samples=1200, n_features=10, random_state=42)
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y
+)
 
 # 2. Gradient Boosting with modern log_loss & early stopping
 model = GradientBoostingClassifier(
@@ -95,9 +128,19 @@ model.fit(X_train, y_train)
 y_proba = model.predict_proba(X_test)[:, 1]
 print(f"Optimal iterations: {model.n_estimators_}")
 print("GBM Test ROC-AUC:", roc_auc_score(y_test, y_proba))`,
-    out: ["Iter 50: log_loss = 0.412", "Iter 150: log_loss = 0.328", "Iter 300: log_loss = 0.281", "Test ROC-AUC: 0.9085"],
-    metrics: [["Accuracy", "0.87"], ["ROC-AUC", "0.91"], ["Fit Time", "3.4 s"]],
-    strengths: "Flexible loss optimization; robust out-of-the-box performance on medium tabular datasets.",
+    out: [
+      "Iter 50: log_loss = 0.412",
+      "Iter 150: log_loss = 0.328",
+      "Iter 300: log_loss = 0.281",
+      "Test ROC-AUC: 0.9085",
+    ],
+    metrics: [
+      ["Accuracy", "0.87"],
+      ["ROC-AUC", "0.91"],
+      ["Fit Time", "3.4 s"],
+    ],
+    strengths:
+      "Flexible loss optimization; robust out-of-the-box performance on medium tabular datasets.",
   },
   xgb: {
     name: "XGBoost Classifier",
@@ -109,8 +152,12 @@ from sklearn.metrics import roc_auc_score, accuracy_score
 
 # 1. Dataset & 3-way split (train/validation/test)
 X, y = make_classification(n_samples=1500, n_features=12, random_state=42)
-X_train_val, X_test, y_train_val, y_test = train_test_split(X, y, test_size=0.20, random_state=42, stratify=y)
-X_train, X_val, y_train, y_val = train_test_split(X_train_val, y_train_val, test_size=0.25, random_state=42, stratify=y_train_val)
+X_train_val, X_test, y_train_val, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42, stratify=y
+)
+X_train, X_val, y_train, y_val = train_test_split(
+    X_train_val, y_train_val, test_size=0.25, random_state=42, stratify=y_train_val
+)
 
 # 2. Modern regularized XGBClassifier
 model = xgb.XGBClassifier(
@@ -134,9 +181,19 @@ model.fit(X_train, y_train, eval_set=[(X_val, y_val)], verbose=False)
 y_proba = model.predict_proba(X_test)[:, 1]
 print(f"Optimal iteration: {model.best_iteration}")
 print("XGBoost Test ROC-AUC:", roc_auc_score(y_test, y_proba))`,
-    out: ["[0]   val-auc: 0.824", "[100] val-auc: 0.898", "[240] val-auc: 0.923 (best)", "Test ROC-AUC: 0.9215"],
-    metrics: [["Accuracy", "0.88"], ["ROC-AUC", "0.92"], ["Fit Time", "1.2 s"]],
-    strengths: "Second-order Hessian split precision with hardware acceleration and L1/L2 regularization.",
+    out: [
+      "[0]   val-auc: 0.824",
+      "[100] val-auc: 0.898",
+      "[240] val-auc: 0.923 (best)",
+      "Test ROC-AUC: 0.9215",
+    ],
+    metrics: [
+      ["Accuracy", "0.88"],
+      ["ROC-AUC", "0.92"],
+      ["Fit Time", "1.2 s"],
+    ],
+    strengths:
+      "Second-order Hessian split precision with hardware acceleration and L1/L2 regularization.",
   },
   lightgbm: {
     name: "LightGBM Classifier",
@@ -148,8 +205,12 @@ from sklearn.metrics import roc_auc_score
 
 # 1. Dataset & 3-way split
 X, y = make_classification(n_samples=1500, n_features=12, random_state=42)
-X_train_val, X_test, y_train_val, y_test = train_test_split(X, y, test_size=0.20, random_state=42, stratify=y)
-X_train, X_val, y_train, y_val = train_test_split(X_train_val, y_train_val, test_size=0.25, random_state=42, stratify=y_train_val)
+X_train_val, X_test, y_train_val, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42, stratify=y
+)
+X_train, X_val, y_train, y_val = train_test_split(
+    X_train_val, y_train_val, test_size=0.25, random_state=42, stratify=y_train_val
+)
 
 # 2. LightGBM with leaf-wise growth & bagging (subsample_freq=1 required!)
 model = lgb.LGBMClassifier(
@@ -172,9 +233,18 @@ model.fit(
 y_proba = model.predict_proba(X_test)[:, 1]
 print(f"Optimal iteration: {model.best_iteration_}")
 print("LightGBM Test ROC-AUC:", roc_auc_score(y_test, y_proba))`,
-    out: ["Histogram binning completed (max_bin=255)", "Early stopping at iteration 218", "Test ROC-AUC: 0.9208"],
-    metrics: [["Accuracy", "0.88"], ["ROC-AUC", "0.92"], ["Fit Time", "0.4 s"]],
-    strengths: "High training throughput and memory efficiency via histogram binning (max_bin=255) and leaf-wise tree growth.",
+    out: [
+      "Histogram binning completed (max_bin=255)",
+      "Early stopping at iteration 218",
+      "Test ROC-AUC: 0.9208",
+    ],
+    metrics: [
+      ["Accuracy", "0.88"],
+      ["ROC-AUC", "0.92"],
+      ["Fit Time", "0.4 s"],
+    ],
+    strengths:
+      "High training throughput and memory efficiency via histogram binning (max_bin=255) and leaf-wise tree growth.",
   },
   catboost: {
     name: "CatBoost Classifier",
@@ -201,8 +271,12 @@ y = df["default"]
 cat_cols = ["tier", "status"]
 
 # 2. Three-way split
-X_tr_val, X_test, y_tr_val, y_test = train_test_split(X, y, test_size=0.20, random_state=42, stratify=y)
-X_train, X_val, y_train, y_val = train_test_split(X_tr_val, y_tr_val, test_size=0.25, random_state=42, stratify=y_tr_val)
+X_tr_val, X_test, y_tr_val, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42, stratify=y
+)
+X_train, X_val, y_train, y_val = train_test_split(
+    X_tr_val, y_tr_val, test_size=0.25, random_state=42, stratify=y_tr_val
+)
 
 # 3. CatBoost with native strings & oblivious trees
 model = CatBoostClassifier(
@@ -223,8 +297,13 @@ y_proba = model.predict_proba(X_test)[:, 1]
 print(f"Optimal iteration: {model.get_best_iteration()}")
 print("CatBoost Test ROC-AUC:", roc_auc_score(y_test, y_proba))`,
     out: ["Ordered target statistics generated", "Best iteration: 265", "Test ROC-AUC: 0.9221"],
-    metrics: [["Accuracy", "0.89"], ["ROC-AUC", "0.92"], ["Fit Time", "1.9 s"]],
-    strengths: "Native categorical processing avoiding prediction shift and self-target leakage, symmetric oblivious tree architecture.",
+    metrics: [
+      ["Accuracy", "0.89"],
+      ["ROC-AUC", "0.92"],
+      ["Fit Time", "1.9 s"],
+    ],
+    strengths:
+      "Native categorical processing avoiding prediction shift and self-target leakage, symmetric oblivious tree architecture.",
   },
 };
 
@@ -260,9 +339,13 @@ function ImplementationPage() {
           title="Dataset Exploration & Structure"
           description="Understanding dataset properties is the critical first step in selecting boosting architectures and preprocessing strategies."
         />
-        <div className="max-w-4xl space-y-6 md:ml-[136px]">
+        <div className="doc-section-content space-y-6">
           <p className="text-base leading-relaxed text-muted-foreground">
-            Boosting algorithms excel primarily on structured, tabular datasets with mixed feature types (numeric, ordinal, categorical). Below is a representative 5-record demonstration preview from a 5,000-sample synthetic educational dataset showcasing numeric variables (<code className="text-cyan">credit_score</code>, <code className="text-cyan">dti</code>) and the target variable (<code className="text-orange">default</code>).
+            Boosting algorithms excel primarily on structured, tabular datasets with mixed feature
+            types (numeric, ordinal, categorical). Below is a representative 5-record demonstration
+            preview from a 5,000-sample synthetic educational dataset showcasing numeric variables (
+            <code className="text-cyan">credit_score</code>, <code className="text-cyan">dti</code>)
+            and the target variable (<code className="text-orange">default</code>).
           </p>
           <DatasetPreview
             name="credit_risk_train.csv (5-Record Pedagogical Demo Preview)"
@@ -281,38 +364,61 @@ function ImplementationPage() {
           title="Preprocessing Guidelines for Tree Ensembles"
           description="Tree-based boosting algorithms behave differently from linear models and neural networks. Understanding tree invariants avoids wasted compute and prevented data leakage."
         />
-        <div className="max-w-4xl space-y-6 md:ml-[136px]">
+        <div className="doc-section-content space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded border border-hairline bg-surface p-5">
               <div className="font-display text-sm font-semibold text-lime">Scale Invariance</div>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                Tree splits depend solely on the <strong>relative ordering</strong> of values (<InlineMath formula="x_i \le \theta" />). Standardizing (Z-score) or Min-Max scaling does <em>not</em> alter tree split points or predictions whatsoever.
+                Tree splits depend solely on the <strong>relative ordering</strong> of values (
+                <InlineMath formula="x_i \le \theta" />
+                ). Standardizing (Z-score) or Min-Max scaling does <em>not</em> alter tree split
+                points or predictions whatsoever.
               </p>
             </div>
             <div className="rounded border border-hairline bg-surface p-5">
-              <div className="font-display text-sm font-semibold text-cyan">Missing Value Handling</div>
+              <div className="font-display text-sm font-semibold text-cyan">
+                Missing Value Handling
+              </div>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                XGBoost, LightGBM, and CatBoost handle <code className="text-violet">NaN</code> natively via learned default split directions. Traditional mean/median imputation actually destroys the signal that a value was missing!
+                XGBoost, LightGBM, and CatBoost handle <code className="text-violet">NaN</code>{" "}
+                natively via learned default split directions. Traditional mean/median imputation
+                actually destroys the signal that a value was missing!
               </p>
             </div>
             <div className="rounded border border-hairline bg-surface p-5">
-              <div className="font-display text-sm font-semibold text-violet">Categorical Encoding Strategies</div>
+              <div className="font-display text-sm font-semibold text-violet">
+                Categorical Encoding Strategies
+              </div>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                One-hot encoding low-cardinality features (&lt; 10 levels) is safe, but high-cardinality features fragment tree depth. Use LightGBM's integer categorical binning or CatBoost's online target statistics instead of manual target encoding.
+                One-hot encoding low-cardinality features (&lt; 10 levels) is safe, but
+                high-cardinality features fragment tree depth. Use LightGBM's integer categorical
+                binning or CatBoost's online target statistics instead of manual target encoding.
               </p>
             </div>
             <div className="rounded border border-hairline bg-surface p-5">
-              <div className="font-display text-sm font-semibold text-orange">Monotonic Constraints</div>
+              <div className="font-display text-sm font-semibold text-orange">
+                Monotonic Constraints
+              </div>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                In regulated banking and healthcare, domain physics require monotonic behavior (e.g. higher credit score must never increase default probability). Enforce this natively using <code className="text-cyan">monotone_constraints</code> in XGBoost/LightGBM.
+                In regulated banking and healthcare, domain physics require monotonic behavior (e.g.
+                higher credit score must never increase default probability). Enforce this natively
+                using <code className="text-cyan">monotone_constraints</code> in XGBoost/LightGBM.
               </p>
             </div>
           </div>
 
           <WarningCallout title="Critical Data Leakage Rules">
             <ul className="list-disc pl-5 space-y-1 text-xs">
-              <li><strong>Always Split Before Imputing or Encoding:</strong> Never compute target statistics or fill missing values using the full dataset before train/test splitting.</li>
-              <li><strong>Temporal Leakage in Financial/Time Series:</strong> Use chronological splits (<code className="text-violet">TimeSeriesSplit</code>) rather than random K-Fold to prevent training on future information.</li>
+              <li>
+                <strong>Always Split Before Imputing or Encoding:</strong> Never compute target
+                statistics or fill missing values using the full dataset before train/test
+                splitting.
+              </li>
+              <li>
+                <strong>Temporal Leakage in Financial/Time Series:</strong> Use chronological splits
+                (<code className="text-violet">TimeSeriesSplit</code>) rather than random K-Fold to
+                prevent training on future information.
+              </li>
             </ul>
           </WarningCallout>
         </div>
@@ -327,7 +433,7 @@ function ImplementationPage() {
           title="Multi-Model Development Lab"
           description="Switch between real Python scripts for all 5 major boosting algorithms, complete with hyperparameter configurations and test outputs."
         />
-        <div className="border border-hairline bg-surface md:ml-[136px]">
+        <div className="doc-section-content border border-hairline bg-surface">
           <Tabs<ModelKey>
             value={selectedModel}
             onChange={setSelectedModel}
@@ -339,10 +445,12 @@ function ImplementationPage() {
               { value: "catboost", label: "CatBoost" },
             ]}
           />
-          <div className="grid lg:grid-cols-[1fr_320px]">
-            <div className="space-y-4 p-5 lg:border-r lg:border-hairline">
-              <div className="flex items-center justify-between font-mono text-xs text-muted-foreground">
-                <span>Model: <span className="text-foreground font-semibold">{model.name}</span></span>
+          <div className="grid min-w-0 max-w-full xl:grid-cols-[minmax(0,1fr)_340px]">
+            <div className="min-w-0 space-y-4 p-5 xl:border-r xl:border-hairline">
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted-foreground">
+                <span>
+                  Model: <span className="text-foreground font-semibold">{model.name}</span>
+                </span>
                 <Pill tone="cyan">{model.file}</Pill>
               </div>
               <CodeBlock code={model.code} filename={model.file} />
@@ -354,7 +462,7 @@ function ImplementationPage() {
               </div>
             </div>
 
-            <aside className="p-5 space-y-6">
+            <aside className="p-5 space-y-6 border-t border-hairline xl:border-t-0">
               <div>
                 <div className="eyebrow mb-2">Performance Metrics (Illustrative Test Set)</div>
                 <div className="divide-y divide-hairline rounded border border-hairline">
@@ -371,9 +479,7 @@ function ImplementationPage() {
 
               <div>
                 <div className="eyebrow mb-2">Architectural Strength</div>
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  {model.strengths}
-                </p>
+                <p className="text-xs leading-relaxed text-muted-foreground">{model.strengths}</p>
               </div>
             </aside>
           </div>
@@ -389,25 +495,35 @@ function ImplementationPage() {
           title="Evaluation Metrics Deep Dive"
           description="Choosing the wrong metric leads to deploying suboptimal models. Understand when each metric applies."
         />
-        <div className="max-w-4xl space-y-6 md:ml-[136px]">
+        <div className="doc-section-content space-y-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded border border-hairline bg-surface p-5">
-              <div className="font-display text-base font-semibold text-cyan">ROC-AUC vs. PR-AUC</div>
+              <div className="font-display text-base font-semibold text-cyan">
+                ROC-AUC vs. PR-AUC
+              </div>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                <strong>ROC-AUC</strong> evaluates True Positive Rate vs False Positive Rate. It can be deceptively optimistic when negative cases vastly outnumber positives (e.g. 99% non-default vs 1% default).
+                <strong>ROC-AUC</strong> evaluates True Positive Rate vs False Positive Rate. It can
+                be deceptively optimistic when negative cases vastly outnumber positives (e.g. 99%
+                non-default vs 1% default).
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                <strong>PR-AUC (Precision-Recall)</strong> focuses strictly on positive instances and does not factor in True Negatives, making it the gold standard for severe class imbalance.
+                <strong>PR-AUC (Precision-Recall)</strong> focuses strictly on positive instances
+                and does not factor in True Negatives, making it the gold standard for severe class
+                imbalance.
               </p>
             </div>
 
             <div className="rounded border border-hairline bg-surface p-5">
-              <div className="font-display text-base font-semibold text-orange">RMSE vs. MAE in Regression</div>
+              <div className="font-display text-base font-semibold text-orange">
+                RMSE vs. MAE in Regression
+              </div>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                <strong>RMSE (L2 loss)</strong> squares errors, heavily penalizing large outliers. Choose RMSE if large errors are catastrophically bad.
+                <strong>RMSE (L2 loss)</strong> squares errors, heavily penalizing large outliers.
+                Choose RMSE if large errors are catastrophically bad.
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                <strong>MAE (L1 loss)</strong> weights all errors linearly, making it robust against extreme noisy anomalies.
+                <strong>MAE (L1 loss)</strong> weights all errors linearly, making it robust against
+                extreme noisy anomalies.
               </p>
             </div>
           </div>
@@ -423,7 +539,7 @@ function ImplementationPage() {
           title="Feature Importance: Gain, Weight, Cover & SHAP"
           description="Tree algorithms provide multiple distinct measures of feature importance that must not be conflated with causal drivers."
         />
-        <div className="max-w-4xl space-y-8 md:ml-[136px]">
+        <div className="doc-section-content space-y-8">
           <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
             <div className="rounded border border-hairline bg-surface p-4">
               <div className="eyebrow mb-2">Feature Importance (Illustrative Demonstration)</div>
@@ -432,13 +548,18 @@ function ImplementationPage() {
 
             <div className="space-y-4 text-xs leading-relaxed text-muted-foreground">
               <div className="rounded border border-hairline bg-surface p-3">
-                <span className="font-semibold text-violet">Gain:</span> Total reduction in loss (gain) brought by all splits using this feature. Generally the most reliable native metric.
+                <span className="font-semibold text-violet">Gain:</span> Total reduction in loss
+                (gain) brought by all splits using this feature. Generally the most reliable native
+                metric.
               </div>
               <div className="rounded border border-hairline bg-surface p-3">
-                <span className="font-semibold text-cyan">Weight / Frequency:</span> Number of times a feature was selected to split. Biased toward continuous features with many unique values.
+                <span className="font-semibold text-cyan">Weight / Frequency:</span> Number of times
+                a feature was selected to split. Biased toward continuous features with many unique
+                values.
               </div>
               <div className="rounded border border-hairline bg-surface p-3">
-                <span className="font-semibold text-lime">Cover:</span> Number of samples affected by splits using this feature.
+                <span className="font-semibold text-lime">Cover:</span> Number of samples affected
+                by splits using this feature.
               </div>
             </div>
           </div>
@@ -449,15 +570,29 @@ function ImplementationPage() {
             </h4>
             <div className="grid gap-4 sm:grid-cols-2 text-xs text-muted-foreground leading-relaxed">
               <div className="rounded border border-hairline/60 bg-surface-2 p-3 space-y-1.5">
-                <div className="font-semibold text-orange">Why Split Weight / Gini Is Biased (Strobl et al. 2007)</div>
+                <div className="font-semibold text-orange">
+                  Why Split Weight / Gini Is Biased (Strobl et al. 2007)
+                </div>
                 <p>
-                  Features with many unique values (continuous variables, ZIP codes, IDs) offer vastly more candidate split thresholds during tree construction. Consequently, greedy trees choose them far more frequently by chance alone, artificially inflating their split-weight and Gini importance even if they carry pure random noise.
+                  Features with many unique values (continuous variables, ZIP codes, IDs) offer
+                  vastly more candidate split thresholds during tree construction. Consequently,
+                  greedy trees choose them far more frequently by chance alone, artificially
+                  inflating their split-weight and Gini importance even if they carry pure random
+                  noise.
                 </p>
               </div>
               <div className="rounded border border-hairline/60 bg-surface-2 p-3 space-y-1.5">
-                <div className="font-semibold text-cyan">Axiomatic Fairness in TreeSHAP (Lundberg et al. 2020)</div>
+                <div className="font-semibold text-cyan">
+                  Axiomatic Fairness in TreeSHAP (Lundberg et al. 2020)
+                </div>
                 <p>
-                  TreeSHAP evaluates the marginal contribution of feature <InlineMath formula="j" /> across all possible feature subsets <InlineMath formula="S \subseteq F \setminus \{j\}" /> in <InlineMath formula="\mathcal{O}(TLD^2)" /> time. It is the only attribution method mathematically proven to satisfy <strong>Efficiency</strong>, <strong>Symmetry</strong>, <strong>Null player</strong>, and <strong>Monotonicity</strong>.
+                  TreeSHAP evaluates the marginal contribution of feature <InlineMath formula="j" />{" "}
+                  across all possible feature subsets{" "}
+                  <InlineMath formula="S \subseteq F \setminus \{j\}" /> in{" "}
+                  <InlineMath formula="\mathcal{O}(TLD^2)" /> time. It is the only attribution
+                  method mathematically proven to satisfy <strong>Efficiency</strong>,{" "}
+                  <strong>Symmetry</strong>, <strong>Null player</strong>, and{" "}
+                  <strong>Monotonicity</strong>.
                 </p>
               </div>
             </div>
@@ -468,13 +603,23 @@ function ImplementationPage() {
               SHAP (SHapley Additive exPlanations)
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Native tree feature importances (Gain/Weight) suffer from inconsistency: modifying a model to give more weight to a feature can paradoxically <em>decrease</em> its split importance score. <strong>TreeSHAP</strong> (Lundberg et al.) computes exact Shapley values from cooperative game theory in polynomial time <InlineMath formula="O(TLD^2)" />, satisfying efficiency, symmetry, and monotonicity.
+              Native tree feature importances (Gain/Weight) suffer from inconsistency: modifying a
+              model to give more weight to a feature can paradoxically <em>decrease</em> its split
+              importance score. <strong>TreeSHAP</strong> (Lundberg et al.) computes exact Shapley
+              values from cooperative game theory in polynomial time{" "}
+              <InlineMath formula="O(TLD^2)" />, satisfying efficiency, symmetry, and monotonicity.
             </p>
           </div>
 
           <WarningCallout title="Feature Importance ≠ Causal Explanation">
             <p className="text-xs leading-relaxed">
-              If <code className="text-cyan">credit_score</code> has high Gain or SHAP attribution, that proves it is an informative statistical predictor within this specific model—it does <strong>not</strong> establish a causal effect (<InlineMath formula="P(Y \mid \text{do}(X_j))" />). Collinear features can mask each other's true influence, and high attribution can reflect spurious associations, proxy effects, or selection bias in the training distribution.
+              If <code className="text-cyan">credit_score</code> has high Gain or SHAP attribution,
+              that proves it is an informative statistical predictor within this specific model—it
+              does <strong>not</strong> establish a causal effect (
+              <InlineMath formula="P(Y \mid \text{do}(X_j))" />
+              ). Collinear features can mask each other's true influence, and high attribution can
+              reflect spurious associations, proxy effects, or selection bias in the training
+              distribution.
             </p>
           </WarningCallout>
         </div>
@@ -482,19 +627,15 @@ function ImplementationPage() {
 
       {/* SECTION 6: QUIZ */}
       <Container className="pb-24">
-        <SectionHeader
-          id="quiz"
-          index="06"
-          eyebrow="Assessment"
-          title="Knowledge Check"
-        />
-        <div className="max-w-4xl md:ml-[136px]">
+        <SectionHeader id="quiz" index="06" eyebrow="Assessment" title="Knowledge Check" />
+        <div className="doc-section-content">
           <QuizBlock
             title="Implementation Lab Quiz"
             questions={[
               {
                 id: "q1",
-                question: "Why is feature scaling (e.g. StandardScaler or MinMaxScaler) unnecessary for tree-based boosting algorithms?",
+                question:
+                  "Why is feature scaling (e.g. StandardScaler or MinMaxScaler) unnecessary for tree-based boosting algorithms?",
                 options: [
                   "Because boosting algorithms convert all numbers into strings",
                   "Because decision tree split rules depend strictly on ordinal ranking (x_i ≤ threshold) rather than absolute numerical distances",
@@ -502,11 +643,13 @@ function ImplementationPage() {
                   "Because learning rate shrinks all features to zero anyway",
                 ],
                 correctIndex: 1,
-                explanation: "Unlike neural networks or SVMs that compute Euclidean distances or inner products, decision trees only evaluate whether a feature value is greater than or less than a split threshold. Any strictly monotonic scaling does not change the order or optimal split location.",
+                explanation:
+                  "Unlike neural networks or SVMs that compute Euclidean distances or inner products, decision trees only evaluate whether a feature value is greater than or less than a split threshold. Any strictly monotonic scaling does not change the order or optimal split location.",
               },
               {
                 id: "q2",
-                question: "Why is PR-AUC (Precision-Recall AUC) preferred over ROC-AUC when evaluating highly imbalanced fraud or credit default models?",
+                question:
+                  "Why is PR-AUC (Precision-Recall AUC) preferred over ROC-AUC when evaluating highly imbalanced fraud or credit default models?",
                 options: [
                   "PR-AUC is faster to compute on multi-core processors",
                   "ROC-AUC includes True Negatives in its False Positive Rate denominator, which remains deceptively close to zero when negative instances dominate",
@@ -514,11 +657,13 @@ function ImplementationPage() {
                   "ROC-AUC cannot be plotted as a curve",
                 ],
                 correctIndex: 1,
-                explanation: "When negative cases represent 99.9% of data, thousands of false alarms barely budge the False Positive Rate (FP / TN + FP). Precision-Recall directly tracks the true positive recovery rate relative to false alarms, exposing model failure on rare events.",
+                explanation:
+                  "When negative cases represent 99.9% of data, thousands of false alarms barely budge the False Positive Rate (FP / TN + FP). Precision-Recall directly tracks the true positive recovery rate relative to false alarms, exposing model failure on rare events.",
               },
               {
                 id: "q3",
-                question: "Why are SHAP values mathematically preferred over traditional Gini/Gain feature importance for attribution consistency?",
+                question:
+                  "Why are SHAP values mathematically preferred over traditional Gini/Gain feature importance for attribution consistency?",
                 options: [
                   "SHAP values satisfy the consistency property (if a model changes so a feature contributes more, its SHAP importance never decreases)",
                   "SHAP values can only be computed for linear models",
@@ -526,7 +671,8 @@ function ImplementationPage() {
                   "Traditional Gain values cannot be plotted on bar charts",
                 ],
                 correctIndex: 0,
-                explanation: "Traditional tree importance metrics (like Gain and Weight) are inconsistent: modifying a model so that a feature has greater impact can paradoxically decrease its measured Gain. Shapley values uniquely satisfy the axiomatic consistency and additivity properties derived from cooperative game theory.",
+                explanation:
+                  "Traditional tree importance metrics (like Gain and Weight) are inconsistent: modifying a model so that a feature has greater impact can paradoxically decrease its measured Gain. Shapley values uniquely satisfy the axiomatic consistency and additivity properties derived from cooperative game theory.",
               },
             ]}
           />

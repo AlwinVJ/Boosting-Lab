@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "katex/dist/katex.min.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -42,15 +43,15 @@
 
 :root {
   --radius: 6px;
-  --background: oklch(0.17 0.008 280);      /* #101116 */
-  --surface: oklch(0.215 0.014 278);        /* #181A23 */
+  --background: oklch(0.17 0.008 280); /* #101116 */
+  --surface: oklch(0.215 0.014 278); /* #181A23 */
   --surface-2: oklch(0.25 0.016 278);
-  --foreground: oklch(0.96 0.004 286);      /* #F2F2F5 */
-  --muted-foreground: oklch(0.72 0.016 280);/* #A0A2B0 */
-  --violet: oklch(0.67 0.19 291);           /* #9B7CFF */
-  --cyan: oklch(0.82 0.11 205);             /* #53D8E8 */
-  --orange: oklch(0.81 0.12 60);            /* #FFAD66 */
-  --lime: oklch(0.87 0.12 130);             /* #B7E48A */
+  --foreground: oklch(0.96 0.004 286); /* #F2F2F5 */
+  --muted-foreground: oklch(0.72 0.016 280); /* #A0A2B0 */
+  --violet: oklch(0.67 0.19 291); /* #9B7CFF */
+  --cyan: oklch(0.82 0.11 205); /* #53D8E8 */
+  --orange: oklch(0.81 0.12 60); /* #FFAD66 */
+  --lime: oklch(0.87 0.12 130); /* #B7E48A */
   --hairline: oklch(1 0 0 / 8%);
 
   --card: var(--surface);
@@ -72,16 +73,160 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    min-height: 100vh;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
-  ::selection { background: color-mix(in oklab, var(--violet) 40%, transparent); }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--violet) 40%, transparent);
+  }
+
+  /* Responsive image and SVG constraints */
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Responsive code block constraints */
+  pre {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* KaTeX mathematical typography and fraction guards */
+  .katex {
+    font-family: KaTeX_Main, "Times New Roman", serif;
+    line-height: 1.2 !important;
+    text-rendering: auto;
+  }
+
+  .katex * {
+    box-sizing: content-box;
+  }
+
+  .katex .fbox,
+  .katex .fcolorbox,
+  .katex .angl {
+    box-sizing: border-box;
+  }
+
+  /* Ensure fraction table alignment and vertical structure */
+  .katex .mfrac {
+    display: inline-block;
+    vertical-align: 0em;
+  }
+
+  .katex .mfrac .vlist-t {
+    display: inline-table !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+
+  .katex .mfrac .vlist-r {
+    display: table-row !important;
+  }
+
+  .katex .mfrac .vlist {
+    display: table-cell !important;
+    vertical-align: bottom !important;
+    position: relative !important;
+  }
+
+  .katex .mfrac .vlist > span {
+    display: block !important;
+    height: 0 !important;
+    position: relative !important;
+  }
+
+  .katex .mfrac .vlist > span > span {
+    display: inline-block !important;
+  }
+
+  .katex .mfrac .vlist > span > .pstrut {
+    overflow: hidden !important;
+    width: 0 !important;
+    display: inline-block !important;
+  }
+
+  /* Ensure fraction division bar renders as a clean, crisp, distinct horizontal dividing line */
+  .katex .mfrac .frac-line {
+    display: inline-block !important;
+    width: 100% !important;
+    border-bottom-style: solid !important;
+    border-bottom-color: currentColor !important;
+    border-bottom-width: max(1px, 0.04em) !important;
+    min-height: 1px !important;
+    box-sizing: content-box !important;
+    vertical-align: baseline !important;
+    text-decoration: none !important;
+  }
+
+  /* Ensure numerator and denominator have clean centered alignment */
+  .katex .mfrac > span > span {
+    text-align: center !important;
+  }
+
+  /* KaTeX display overflow protection */
+  .katex-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 0;
+  }
+}
+
+/* Wide technical documentation content layout */
+.doc-section-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .doc-section-content {
+    margin-left: 106px;
+    width: calc(100% - 106px);
+    max-width: calc(100% - 106px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .doc-section-content {
+    margin-left: 136px;
+    width: calc(100% - 136px);
+    max-width: calc(100% - 136px);
+  }
+}
+
+.doc-section-content > p {
+  max-width: 54rem;
 }
 
 /* faint lab grid behind sections */
@@ -108,13 +253,25 @@
 }
 
 @utility glow-violet {
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--violet) 50%, transparent),
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--violet) 50%, transparent),
     0 12px 40px -16px color-mix(in oklab, var(--violet) 60%, transparent);
 }
 
 /* code highlighting tokens */
-.tok-kw { color: var(--violet); }
-.tok-str { color: var(--lime); }
-.tok-num { color: var(--orange); }
-.tok-com { color: var(--muted-foreground); font-style: italic; }
-.tok-fn { color: var(--cyan); }
+.tok-kw {
+  color: var(--violet);
+}
+.tok-str {
+  color: var(--lime);
+}
+.tok-num {
+  color: var(--orange);
+}
+.tok-com {
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.tok-fn {
+  color: var(--cyan);
+}

@@ -2,10 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 
-const candidateDirs = [
-  path.resolve("dist", "client"),
-  path.resolve(".output", "public"),
-];
+const candidateDirs = [path.resolve("dist", "client"), path.resolve(".output", "public")];
 const publicDir = candidateDirs.find((d) => fs.existsSync(d)) || path.resolve("dist", "client");
 console.log(`Verifying static serving from directory: ${publicDir}`);
 
@@ -78,7 +75,9 @@ server.listen(0, "127.0.0.1", async () => {
         console.log(`[PASS] ${url} -> Status ${resp.status}`);
         return true;
       } else {
-        console.error(`[FAIL] ${url} -> Status ${resp.status} (expected ${expectedStatus}), snippet match: ${contentOk}`);
+        console.error(
+          `[FAIL] ${url} -> Status ${resp.status} (expected ${expectedStatus}), snippet match: ${contentOk}`,
+        );
         return false;
       }
     } catch (err) {
@@ -103,7 +102,9 @@ server.listen(0, "127.0.0.1", async () => {
 
   server.close(() => {
     const allPassed = results.every(Boolean);
-    console.log(`Static server verification: ${allPassed ? "ALL 12 TESTS PASSED" : "FAILURES DETECTED"}`);
+    console.log(
+      `Static server verification: ${allPassed ? "ALL 12 TESTS PASSED" : "FAILURES DETECTED"}`,
+    );
     process.exit(allPassed ? 0 : 1);
   });
 });

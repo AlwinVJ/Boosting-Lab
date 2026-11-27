@@ -2,15 +2,14 @@ import { copyFileSync, existsSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 // Support both TanStack Start native (dist/client) and Nitro legacy (.output/public)
-const candidateDirs = [
-  resolve("dist", "client"),
-  resolve(".output", "public"),
-];
+const candidateDirs = [resolve("dist", "client"), resolve(".output", "public")];
 
 const publicDir = candidateDirs.find((dir) => existsSync(dir));
 
 if (!publicDir) {
-  console.error("Error: Neither dist/client nor .output/public directory exists. Run vite build first.");
+  console.error(
+    "Error: Neither dist/client nor .output/public directory exists. Run vite build first.",
+  );
   process.exit(1);
 }
 
@@ -59,17 +58,19 @@ for (const route of expectedRoutes) {
 }
 
 if (!allRoutesPresent) {
-  console.error(`Build Failed: Missing ${missingRoutes.length} route index files: ${missingRoutes.join(", ")}`);
+  console.error(
+    `Build Failed: Missing ${missingRoutes.length} route index files: ${missingRoutes.join(", ")}`,
+  );
   process.exit(1);
 }
 
-console.log(`Verified all ${expectedRoutes.length} nested route index.html files exist in ${publicDir}.`);
+console.log(
+  `Verified all ${expectedRoutes.length} nested route index.html files exist in ${publicDir}.`,
+);
 
 // 4. Generate serve.json for local preview compatibility with `npx serve dist/client`
 const serveConfig = {
-  redirects: [
-    { source: "/", destination: "/Boosting-Lab/", type: 302 }
-  ],
+  redirects: [{ source: "/", destination: "/Boosting-Lab/", type: 302 }],
   rewrites: [
     { source: "/Boosting-Lab/assets/:file", destination: "/assets/:file" },
     { source: "/Boosting-Lab/favicon.ico", destination: "/favicon.ico" },
@@ -78,11 +79,10 @@ const serveConfig = {
     { source: "/Boosting-Lab/", destination: "/index.html" },
     { source: "/Boosting-Lab/:route", destination: "/:route/index.html" },
     { source: "/Boosting-Lab/:route/", destination: "/:route/index.html" },
-    { source: "/Boosting-Lab/**", destination: "/404.html" }
-  ]
+    { source: "/Boosting-Lab/**", destination: "/404.html" },
+  ],
 };
 
 const serveConfigPath = resolve(publicDir, "serve.json");
 writeFileSync(serveConfigPath, JSON.stringify(serveConfig, null, 2), "utf8");
 console.log(`Successfully created serve.json in ${publicDir} for local static server preview.`);
-

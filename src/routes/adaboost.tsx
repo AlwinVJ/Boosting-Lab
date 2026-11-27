@@ -1,17 +1,37 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Container, PageHero, SectionHeader, SectionIndex, Pill, Tabs } from "@/components/lab/primitives";
+import {
+  Container,
+  PageHero,
+  SectionHeader,
+  SectionIndex,
+  Pill,
+  Tabs,
+} from "@/components/lab/primitives";
 import { MathBlock, InlineMath } from "@/components/lab/MathBlock";
-import { DerivationStep, WorkedExample, KeyTakeaway, WarningCallout } from "@/components/lab/PedagogicalComponents";
+import {
+  DerivationStep,
+  WorkedExample,
+  KeyTakeaway,
+  WarningCallout,
+} from "@/components/lab/PedagogicalComponents";
 import { QuizBlock } from "@/components/lab/QuizBlock";
 
 export const Route = createFileRoute("/adaboost")({
   head: () => ({
     meta: [
       { title: "AdaBoost: Adaptive Boosting — Boosting Lab" },
-      { name: "description", content: "Master AdaBoost: decision stumps, sample weight updates, learner contribution weights, exponential loss derivation, and Python implementation." },
+      {
+        name: "description",
+        content:
+          "Master AdaBoost: decision stumps, sample weight updates, learner contribution weights, exponential loss derivation, and Python implementation.",
+      },
       { property: "og:title", content: "AdaBoost: Adaptive Boosting — Boosting Lab" },
-      { property: "og:description", content: "Comprehensive educational guide to AdaBoost from mathematical derivation to Python implementation." },
+      {
+        property: "og:description",
+        content:
+          "Comprehensive educational guide to AdaBoost from mathematical derivation to Python implementation.",
+      },
     ],
   }),
   component: AdaBoostPage,
@@ -46,9 +66,12 @@ function AdaBoostPage() {
           title="AdaBoost Fundamentals & Intuition"
           description="Introduced by Yoav Freund and Robert Schapire in 1995, AdaBoost (Adaptive Boosting) answered Kearns and Valiant's fundamental question: Can a collection of weak learners create a single strong learner?"
         />
-        <div className="max-w-4xl space-y-6 md:ml-[136px]">
+        <div className="doc-section-content space-y-6">
           <p className="text-base leading-relaxed text-muted-foreground">
-            AdaBoost constructs an ensemble sequentially. Unlike bagging (such as Random Forest), where individual trees are trained independently on bootstrap samples, AdaBoost builds models in a pipeline where every new model pays closer attention to the instances that previous models failed to predict accurately.
+            AdaBoost constructs an ensemble sequentially. Unlike bagging (such as Random Forest),
+            where individual trees are trained independently on bootstrap samples, AdaBoost builds
+            models in a pipeline where every new model pays closer attention to the instances that
+            previous models failed to predict accurately.
           </p>
 
           <div className="rounded border border-violet/40 bg-violet/5 p-5 space-y-3">
@@ -62,7 +85,17 @@ function AdaBoostPage() {
               Equivalence of Weak and Strong Learnability
             </h4>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              In Probably Approximately Correct (PAC) learning theory, a <em>strong learner</em> is an algorithm capable of achieving arbitrarily high accuracy (<InlineMath formula="1 - \epsilon" /> for any <InlineMath formula="\epsilon > 0" />) with high confidence (<InlineMath formula="1 - \delta" />). A <em>weak learner</em> is only required to perform slightly better than random chance (<InlineMath formula="\epsilon < 1/2 - \gamma" /> for some <InlineMath formula="\gamma > 0" />). Schapire (1990) proved the profound mathematical result that <strong>weak learnability is equivalent to strong learnability</strong>: any weak learning algorithm can be transformed into an arbitrarily strong learner via sequential boosting.
+              In Probably Approximately Correct (PAC) learning theory, a <em>strong learner</em> is
+              an algorithm capable of achieving arbitrarily high accuracy (
+              <InlineMath formula="1 - \epsilon" /> for any <InlineMath formula="\epsilon > 0" />)
+              with high confidence (<InlineMath formula="1 - \delta" />
+              ). A <em>weak learner</em> is only required to perform slightly better than random
+              chance (<InlineMath formula="\epsilon < 1/2 - \gamma" /> for some{" "}
+              <InlineMath formula="\gamma > 0" />
+              ). Schapire (1990) proved the profound mathematical result that{" "}
+              <strong>weak learnability is equivalent to strong learnability</strong>: any weak
+              learning algorithm can be transformed into an arbitrarily strong learner via
+              sequential boosting.
             </p>
           </div>
 
@@ -88,20 +121,24 @@ function AdaBoostPage() {
           title="Step-by-Step Mathematical Derivation"
           description="AdaBoost minimizes exponential loss through stagewise additive modeling. Let us examine the exact mathematical formulas governing learner weights, sample updates, and the final ensemble."
         />
-        <div className="max-w-4xl space-y-8 md:ml-[136px]">
+        <div className="doc-section-content space-y-8">
           <DerivationStep
             step={1}
             title="Weighted Classification Error Rate (ε_m)"
             formula="\epsilon_m = \frac{\sum_{i=1}^N w_i^{(m)} \cdot \mathbb{I}(y_i \neq h_m(x_i))}{\sum_{i=1}^N w_i^{(m)}}"
             terms={[
-              ["w_i^{(m)}", "Weight of sample i at round m (normalized such that \\sum w_i^{(m)} = 1)"],
+              [
+                "w_i^{(m)}",
+                "Weight of sample i at round m (normalized such that \\sum w_i^{(m)} = 1)",
+              ],
               ["y_i \\in \\{-1, +1\\}", "True binary class label"],
               ["h_m(x_i)", "Prediction of the m-th weak classifier in {-1, +1}"],
               ["\\mathbb{I}(\\cdot)", "Indicator function: 1 if misclassified, 0 otherwise"],
             ]}
             note="If ε_m = 0.5 (random guessing), the learner provides zero information. If ε_m > 0.5, inverting its predictions yields an error rate of 1 - ε_m < 0.5."
           >
-            The error rate ε_m is the fraction of total sample weight attributed to misclassified instances.
+            The error rate ε_m is the fraction of total sample weight attributed to misclassified
+            instances.
           </DerivationStep>
 
           <DerivationStep
@@ -116,23 +153,31 @@ function AdaBoostPage() {
           >
             <div className="space-y-3 text-xs leading-relaxed text-muted-foreground">
               <p>
-                At round <InlineMath formula="m" />, AdaBoost minimizes the exponential loss of the updated ensemble <InlineMath formula="F_m(x) = F_{m-1}(x) + \alpha h_m(x)" />:
+                At round <InlineMath formula="m" />, AdaBoost minimizes the exponential loss of the
+                updated ensemble <InlineMath formula="F_m(x) = F_{m-1}(x) + \alpha h_m(x)" />:
               </p>
-              <div className="rounded bg-surface-2 p-3 font-mono text-[11px] text-foreground">
-                \mathcal&#123;L&#125;(\alpha) = \sum_&#123;i=1&#125;^N w_i^&#123;(m)&#125; \exp\left(-\alpha y_i h_m(x_i)\right)
-              </div>
+              <MathBlock
+                formula="\mathcal{L}(\alpha) = \sum_{i=1}^N w_i^{(m)} \exp\left(-\alpha y_i h_m(x_i)\right)"
+                className="my-2 bg-surface-2/60"
+              />
               <p>
-                Partitioning training samples into those correctly classified (<InlineMath formula="y_i h_m(x_i) = +1" />) and misclassified (<InlineMath formula="y_i h_m(x_i) = -1" />):
+                Partitioning training samples into those correctly classified (
+                <InlineMath formula="y_i h_m(x_i) = +1" />) and misclassified (
+                <InlineMath formula="y_i h_m(x_i) = -1" />
+                ):
               </p>
-              <div className="rounded bg-surface-2 p-3 font-mono text-[11px] text-foreground">
-                \mathcal&#123;L&#125;(\alpha) = e^&#123;-\alpha&#125; \sum_&#123;y_i = h_m(x_i)&#125; w_i^&#123;(m)&#125; + e^&#123;\alpha&#125; \sum_&#123;y_i \neq h_m(x_i)&#125; w_i^&#123;(m)&#125; = (1 - \epsilon_m) e^&#123;-\alpha&#125; + \epsilon_m e^&#123;\alpha&#125;
-              </div>
+              <MathBlock
+                formula="\mathcal{L}(\alpha) = e^{-\alpha} \sum_{y_i = h_m(x_i)} w_i^{(m)} + e^{\alpha} \sum_{y_i \neq h_m(x_i)} w_i^{(m)} = (1 - \epsilon_m) e^{-\alpha} + \epsilon_m e^{\alpha}"
+                className="my-2 bg-surface-2/60"
+              />
               <p>
-                Taking the derivative with respect to <InlineMath formula="\alpha" /> and setting it to zero:
+                Taking the derivative with respect to <InlineMath formula="\alpha" /> and setting it
+                to zero:
               </p>
-              <div className="rounded bg-surface-2 p-3 font-mono text-[11px] text-foreground">
-                \frac&#123;\partial \mathcal&#123;L&#125;&#125;&#123;\partial \alpha&#125; = -(1 - \epsilon_m)e^&#123;-\alpha&#125; + \epsilon_m e^&#123;\alpha&#125; = 0 \implies e^&#123;2\alpha&#125; = \frac&#123;1 - \epsilon_m&#125;&#123;\epsilon_m&#125; \implies \alpha_m = \frac&#123;1&#125;&#123;2&#125; \ln\left(\frac&#123;1 - \epsilon_m&#125;&#123;\epsilon_m&#125;\right)
-              </div>
+              <MathBlock
+                formula="\frac{\partial \mathcal{L}}{\partial \alpha} = -(1 - \epsilon_m)e^{-\alpha} + \epsilon_m e^{\alpha} = 0 \implies e^{2\alpha} = \frac{1 - \epsilon_m}{\epsilon_m} \implies \alpha_m = \frac{1}{2} \ln\left(\frac{1 - \epsilon_m}{\epsilon_m}\right)"
+                className="my-2 bg-surface-2/60"
+              />
             </div>
           </DerivationStep>
 
@@ -142,19 +187,28 @@ function AdaBoostPage() {
             formula="Z_m = \sum_{i=1}^N w_i^{(m)} \exp\left(-\alpha_m y_i h_m(x_i)\right) = 2\sqrt{\epsilon_m(1 - \epsilon_m)}"
             terms={[
               ["Z_m", "Normalization constant ensuring updated weights sum to 1.0"],
-              ["\\epsilon_m = \\frac{1}{2} - \\gamma_m", "Classifier edge \\gamma_m > 0 over random guessing"],
+              [
+                "\\epsilon_m = \\frac{1}{2} - \\gamma_m",
+                "Classifier edge \\gamma_m > 0 over random guessing",
+              ],
             ]}
             note="Because Z_m = √(1 - 4γ_m²) ≤ exp(-2γ_m²), the training error drops exponentially: (1/N) ∑ I(H(x_i) ≠ y_i) ≤ ∏ Z_m ≤ exp(-2 ∑ γ_m²)."
           >
             <div className="space-y-2 text-xs leading-relaxed text-muted-foreground">
               <p>
-                Plugging the optimal <InlineMath formula="\alpha_m" /> back into <InlineMath formula="\mathcal{L}(\alpha)" /> yields the minimal loss at step <InlineMath formula="m" />:
+                Plugging the optimal <InlineMath formula="\alpha_m" /> back into{" "}
+                <InlineMath formula="\mathcal{L}(\alpha)" /> yields the minimal loss at step{" "}
+                <InlineMath formula="m" />:
               </p>
-              <div className="rounded bg-surface-2 p-3 font-mono text-[11px] text-foreground">
-                Z_m = (1 - \epsilon_m)\sqrt&#123;\frac&#123;\epsilon_m&#125;&#123;1 - \epsilon_m&#125;&#125; + \epsilon_m\sqrt&#123;\frac&#123;1 - \epsilon_m&#125;&#123;\epsilon_m&#125;&#125; = 2\sqrt&#123;\epsilon_m(1 - \epsilon_m)&#125;
-              </div>
+              <MathBlock
+                formula="Z_m = (1 - \epsilon_m)\sqrt{\frac{\epsilon_m}{1 - \epsilon_m}} + \epsilon_m\sqrt{\frac{1 - \epsilon_m}{\epsilon_m}} = 2\sqrt{\epsilon_m(1 - \epsilon_m)}"
+                className="my-2 bg-surface-2/60"
+              />
               <p>
-                As long as each weak learner performs slightly better than random chance (<InlineMath formula="\epsilon_m < 0.5 \implies \gamma_m > 0" />), we have <InlineMath formula="Z_m < 1" />, guaranteeing that training error converges to zero at an exponential rate.
+                As long as each weak learner performs slightly better than random chance (
+                <InlineMath formula="\epsilon_m < 0.5 \implies \gamma_m > 0" />
+                ), we have <InlineMath formula="Z_m < 1" />, guaranteeing that training error
+                converges to zero at an exponential rate.
               </p>
             </div>
           </DerivationStep>
@@ -169,7 +223,9 @@ function AdaBoostPage() {
             ]}
             note="For correct predictions: weight is multiplied by exp(-α_m) < 1. For incorrect predictions: weight is multiplied by exp(+α_m) > 1."
           >
-            Samples incorrectly classified get their weights magnified by <InlineMath formula="e^{\alpha_m}" />, while correctly classified samples get their weights dampened by <InlineMath formula="e^{-\alpha_m}" />.
+            Samples incorrectly classified get their weights magnified by{" "}
+            <InlineMath formula="e^{\alpha_m}" />, while correctly classified samples get their
+            weights dampened by <InlineMath formula="e^{-\alpha_m}" />.
           </DerivationStep>
 
           <DerivationStep
@@ -183,12 +239,35 @@ function AdaBoostPage() {
           >
             <div className="space-y-3 text-xs leading-relaxed text-muted-foreground">
               <p>
-                The final prediction is a weighted majority vote among all <InlineMath formula="M" /> weak classifiers.
+                The final prediction is a weighted majority vote among all{" "}
+                <InlineMath formula="M" /> weak classifiers.
               </p>
               <div className="rounded border border-hairline bg-surface p-3 space-y-1.5">
-                <div className="font-semibold text-cyan">Why AdaBoost Resists Overfitting: Margin Theory</div>
+                <div className="font-semibold text-cyan">
+                  Why AdaBoost Resists Overfitting: Margin Theory
+                </div>
                 <p>
-                  Schapire, Freund, Bartlett, and Lee (1998) demonstrated that AdaBoost continues to improve generalization performance even after training classification error reaches 0%. This occurs because AdaBoost continues to increase the <strong>classification margins</strong> of the training examples: <InlineMath formula="\text{margin}(x, y) = y \frac{\sum_{m} \alpha_m h_m(x)}{\sum_m \alpha_m} \in [-1, 1]" />. Larger margins correlate directly with lower upper bounds on generalization error.
+                  Schapire, Freund, Bartlett, and Lee (1998) demonstrated that AdaBoost continues to
+                  improve generalization performance even after training classification error
+                  reaches 0%. This occurs because AdaBoost continues to increase the{" "}
+                  <strong>classification margins</strong> of the training examples:{" "}
+                  <InlineMath formula="\text{margin}(x, y) = y \frac{\sum_{m} \alpha_m h_m(x)}{\sum_m \alpha_m} \in [-1, 1]" />
+                  . Larger margins correlate directly with lower upper bounds on generalization
+                  error.
+                </p>
+              </div>
+              <div className="rounded border border-hairline bg-surface p-3 space-y-1.5">
+                <div className="font-semibold text-orange">
+                  Vulnerability: Sensitivity to Label Noise &amp; Outliers
+                </div>
+                <p>
+                  While margin theory explains AdaBoost's strength on clean data, its exponential
+                  loss <InlineMath formula="L(y, F) = e^{-yF}" /> is highly vulnerable to noise. If
+                  a sample is mislabeled or an outlier, its negative margin{" "}
+                  <InlineMath formula="yF(x) \ll 0" /> causes its weight to explode exponentially.
+                  Subsequent weak learners are forced to expend their entire capacity fitting
+                  unlearnable noise—the primary historical catalyst for Jerome Friedman developing
+                  Gradient Boosting with robust logistic deviance and Huber loss.
                 </p>
               </div>
             </div>
@@ -202,7 +281,13 @@ function AdaBoostPage() {
               <Pill tone="cyan">K-Class Generalization</Pill>
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Standard binary AdaBoost requires <InlineMath formula="\epsilon_m < 0.5" />. In a <InlineMath formula="K" />-class problem (<InlineMath formula="K > 2" />), random guessing yields an error of <InlineMath formula="1 - 1/K" /> (e.g. 90% error for 10 classes). Requiring error &lt; 50% would be excessively restrictive. Zhu, Zou, Rosset, and Hastie (2009) introduced <strong>SAMME</strong> (Stagewise Additive Modeling using a Multi-class Exponential loss function):
+              Standard binary AdaBoost requires <InlineMath formula="\epsilon_m < 0.5" />. In a{" "}
+              <InlineMath formula="K" />
+              -class problem (<InlineMath formula="K > 2" />
+              ), random guessing yields an error of <InlineMath formula="1 - 1/K" /> (e.g. 90% error
+              for 10 classes). Requiring error &lt; 50% would be excessively restrictive. Zhu, Zou,
+              Rosset, and Hastie (2009) introduced <strong>SAMME</strong> (Stagewise Additive
+              Modeling using a Multi-class Exponential loss function):
             </p>
             <MathBlock
               label="SAMME Learner Weight Formula"
@@ -214,7 +299,16 @@ function AdaBoostPage() {
               note="Notice: when K = 2, ln(K - 1) = ln(1) = 0, reducing exactly to binary AdaBoost up to a scale factor of 1/2. For any K, α_m > 0 as long as accuracy > 1/K (better than random guessing)."
             />
             <WarningCallout title="Scikit-Learn API Modernization Notice">
-              Scikit-Learn originally offered two multiclass AdaBoost algorithms: <code className="text-violet">SAMME</code> (discrete predictions) and <code className="text-violet">SAMME.R</code> (real-valued class probability estimates). <code className="text-violet">SAMME.R</code> was <strong>deprecated in Scikit-Learn 1.4</strong> and <strong>removed in Scikit-Learn 1.6</strong>, which also removed the <code className="text-violet">algorithm</code> parameter entirely, standardizing strictly on discrete SAMME. In modern Python code, omit the <code className="text-cyan">algorithm</code> argument to maintain full backward and forward compatibility.
+              Scikit-Learn originally offered two multiclass AdaBoost algorithms:{" "}
+              <code className="text-violet">SAMME</code> (discrete predictions) and{" "}
+              <code className="text-violet">SAMME.R</code> (real-valued class probability
+              estimates). <code className="text-violet">SAMME.R</code> was{" "}
+              <strong>deprecated in Scikit-Learn 1.4</strong> and{" "}
+              <strong>removed in Scikit-Learn 1.6</strong>, which also removed the{" "}
+              <code className="text-violet">algorithm</code> parameter entirely, standardizing
+              strictly on discrete SAMME. In modern Python code, omit the{" "}
+              <code className="text-cyan">algorithm</code> argument to maintain full backward and
+              forward compatibility.
             </WarningCallout>
           </div>
         </div>
@@ -228,28 +322,35 @@ function AdaBoostPage() {
           title="Worked Numerical Example: 5 Data Points"
           description="Let us trace iteration 1 and 2 manually with exact numbers on a 1D classification problem."
         />
-        <div className="max-w-4xl md:ml-[136px]">
+        <div className="doc-section-content">
           <WorkedExample
             title="AdaBoost 2-Round Trace"
             description="Suppose we have 5 data points: x = [1, 2, 3, 4, 5] with labels y = [+1, +1, -1, -1, +1]. Initially w_i = 1/5 = 0.20."
             steps={[
               {
                 label: "Initial weights & Stump 1",
-                calculation: "Initial weights: w = [0.20, 0.20, 0.20, 0.20, 0.20]\nStump 1 splits at x < 2.5 -> predicts [+1, +1, -1, -1, -1]",
+                calculation:
+                  "Initial weights: w = [0.20, 0.20, 0.20, 0.20, 0.20]\nStump 1 splits at x < 2.5 -> predicts [+1, +1, -1, -1, -1]",
                 result: "Misclassifies only sample 5 (y_5 = +1, predicted -1)",
-                explanation: "Error rate ε_1 = w_5 = 0.20. Since ε_1 = 0.20 < 0.5, this is a valid weak classifier.",
+                explanation:
+                  "Error rate ε_1 = w_5 = 0.20. Since ε_1 = 0.20 < 0.5, this is a valid weak classifier.",
               },
               {
                 label: "Compute α_1 for Stump 1",
-                calculation: "α_1 = 0.5 * ln((1 - 0.20) / 0.20) = 0.5 * ln(0.80 / 0.20) = 0.5 * ln(4) = 0.5 * 1.3863",
+                calculation:
+                  "α_1 = 0.5 * ln((1 - 0.20) / 0.20) = 0.5 * ln(0.80 / 0.20) = 0.5 * ln(4) = 0.5 * 1.3863",
                 result: "α_1 = 0.6931",
-                explanation: "Because Stump 1 has 80% accuracy, it receives a strong positive vote α_1 ≈ 0.693.",
+                explanation:
+                  "Because Stump 1 has 80% accuracy, it receives a strong positive vote α_1 ≈ 0.693.",
               },
               {
                 label: "Update Sample Weights for Round 2",
-                calculation: "Correct samples (1-4): w_i * exp(-0.6931) = 0.20 * 0.50 = 0.10\nIncorrect sample (5): w_5 * exp(+0.6931) = 0.20 * 2.00 = 0.40\nZ_1 = 4 * 0.10 + 0.40 = 0.80",
-                result: "New normalized weights: w_1..4 = 0.10 / 0.80 = 0.125, w_5 = 0.40 / 0.80 = 0.50",
-                explanation: "Notice that sample 5 now accounts for 50% of the entire dataset weight! Stump 2 is forced to prioritize sample 5.",
+                calculation:
+                  "Correct samples (1-4): w_i * exp(-0.6931) = 0.20 * 0.50 = 0.10\nIncorrect sample (5): w_5 * exp(+0.6931) = 0.20 * 2.00 = 0.40\nZ_1 = 4 * 0.10 + 0.40 = 0.80",
+                result:
+                  "New normalized weights: w_1..4 = 0.10 / 0.80 = 0.125, w_5 = 0.40 / 0.80 = 0.50",
+                explanation:
+                  "Notice that sample 5 now accounts for 50% of the entire dataset weight! Stump 2 is forced to prioritize sample 5.",
               },
             ]}
             conclusion="Sequential sample re-weighting dynamically directs model capacity toward previously failed examples without altering the underlying learning algorithm."
@@ -265,7 +366,7 @@ function AdaBoostPage() {
           title="Python Implementation with Scikit-Learn"
           description="Complete, reproducible end-to-end workflows for both AdaBoostClassifier and AdaBoostRegressor with decision stumps, weight inspection, and persistence."
         />
-        <div className="max-w-4xl space-y-4 md:ml-[136px]">
+        <div className="doc-section-content space-y-4">
           <div className="border border-hairline bg-surface">
             <Tabs<"classifier" | "regressor">
               value={task}
@@ -277,14 +378,19 @@ function AdaBoostPage() {
             />
             <div className="p-5 space-y-4">
               <div className="flex items-center justify-between font-mono text-xs text-muted-foreground">
-                <span>Script: <strong className="text-foreground">{task === "classifier" ? "adaboost_classifier.py" : "adaboost_regressor.py"}</strong></span>
+                <span>
+                  Script:{" "}
+                  <strong className="text-foreground">
+                    {task === "classifier" ? "adaboost_classifier.py" : "adaboost_regressor.py"}
+                  </strong>
+                </span>
                 <Pill tone="cyan">Python 3.10+ · Scikit-Learn 1.4+</Pill>
               </div>
 
               {task === "classifier" ? (
                 <>
                   <pre className="overflow-x-auto rounded bg-surface-2 p-4 font-mono text-xs leading-6 text-foreground">
-{`from sklearn.ensemble import AdaBoostClassifier
+                    {`from sklearn.ensemble import AdaBoostClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
@@ -336,18 +442,36 @@ print("Model saved to adaboost_classifier.joblib")`}
                   <div className="grid gap-3 sm:grid-cols-2 text-xs">
                     <div className="rounded border border-hairline/60 bg-surface-2/60 p-3 space-y-1">
                       <span className="font-semibold text-lime">Why 'estimator' &amp; SAMME?</span>
-                      <p className="text-muted-foreground">Scikit-Learn 1.4+ renamed <code className="text-foreground">base_estimator</code> to <code className="text-foreground">estimator</code>. The real-valued <code className="text-foreground">SAMME.R</code> algorithm was deprecated and removed in 1.6 along with the <code className="text-foreground">algorithm</code> parameter; <code className="text-foreground">AdaBoostClassifier</code> now implements the exact discrete Freund &amp; Schapire exponential loss formulation by default.</p>
+                      <p className="text-muted-foreground">
+                        Scikit-Learn 1.4+ renamed{" "}
+                        <code className="text-foreground">base_estimator</code> to{" "}
+                        <code className="text-foreground">estimator</code>. The real-valued{" "}
+                        <code className="text-foreground">SAMME.R</code> algorithm was deprecated
+                        and removed in 1.6 along with the{" "}
+                        <code className="text-foreground">algorithm</code> parameter;{" "}
+                        <code className="text-foreground">AdaBoostClassifier</code> now implements
+                        the exact discrete Freund &amp; Schapire exponential loss formulation by
+                        default.
+                      </p>
                     </div>
                     <div className="rounded border border-hairline/60 bg-surface-2/60 p-3 space-y-1">
-                      <span className="font-semibold text-orange">Why Decision Stumps (Depth 1)?</span>
-                      <p className="text-muted-foreground">Boosting requires <em>weak</em> learners with high bias. If you pass an unconstrained tree (<code className="text-foreground">max_depth=None</code>), each tree memorizes the data, producing zero training error (<InlineMath formula="\epsilon_m = 0" />) and rendering subsequent boosting rounds useless.</p>
+                      <span className="font-semibold text-orange">
+                        Why Decision Stumps (Depth 1)?
+                      </span>
+                      <p className="text-muted-foreground">
+                        Boosting requires <em>weak</em> learners with high bias. If you pass an
+                        unconstrained tree (<code className="text-foreground">max_depth=None</code>
+                        ), each tree memorizes the data, producing zero training error (
+                        <InlineMath formula="\epsilon_m = 0" />) and rendering subsequent boosting
+                        rounds useless.
+                      </p>
                     </div>
                   </div>
                 </>
               ) : (
                 <>
                   <pre className="overflow-x-auto rounded bg-surface-2 p-4 font-mono text-xs leading-6 text-foreground">
-{`from sklearn.ensemble import AdaBoostRegressor
+                    {`from sklearn.ensemble import AdaBoostRegressor
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.datasets import make_regression
 from sklearn.model_selection import train_test_split
@@ -387,12 +511,27 @@ print("Model saved to adaboost_regressor.joblib")`}
                   </pre>
                   <div className="grid gap-3 sm:grid-cols-2 text-xs">
                     <div className="rounded border border-hairline/60 bg-surface-2/60 p-3 space-y-1">
-                      <span className="font-semibold text-cyan">AdaBoost.R2 Loss Formulations:</span>
-                      <p className="text-muted-foreground"><code className="text-foreground">loss="linear"</code> weights errors proportionally <InlineMath formula="e_i = |y_i - \hat{y}_i| / D" />. <code className="text-foreground">loss="square"</code> emphasizes larger anomalies, while <code className="text-foreground">loss="exponential"</code> mirrors classification-style margin penalties.</p>
+                      <span className="font-semibold text-cyan">
+                        AdaBoost.R2 Loss Formulations:
+                      </span>
+                      <p className="text-muted-foreground">
+                        <code className="text-foreground">loss="linear"</code> weights errors
+                        proportionally <InlineMath formula="e_i = |y_i - \hat{y}_i| / D" />.{" "}
+                        <code className="text-foreground">loss="square"</code> emphasizes larger
+                        anomalies, while <code className="text-foreground">loss="exponential"</code>{" "}
+                        mirrors classification-style margin penalties.
+                      </p>
                     </div>
                     <div className="rounded border border-hairline/60 bg-surface-2/60 p-3 space-y-1">
-                      <span className="font-semibold text-violet">Standalone Script Reference:</span>
-                      <p className="text-muted-foreground">Run the complete standalone script from your terminal: <code className="text-foreground">python python/01_adaboost_workflow.py</code></p>
+                      <span className="font-semibold text-violet">
+                        Standalone Script Reference:
+                      </span>
+                      <p className="text-muted-foreground">
+                        Run the complete standalone script from your terminal:{" "}
+                        <code className="text-foreground">
+                          python python/01_adaboost_workflow.py
+                        </code>
+                      </p>
                     </div>
                   </div>
                 </>
@@ -403,19 +542,15 @@ print("Model saved to adaboost_regressor.joblib")`}
       </Container>
 
       <Container className="pb-24">
-        <SectionHeader
-          id="quiz"
-          index="05"
-          eyebrow="Assessment"
-          title="Knowledge Check"
-        />
-        <div className="max-w-4xl md:ml-[136px]">
+        <SectionHeader id="quiz" index="05" eyebrow="Assessment" title="Knowledge Check" />
+        <div className="doc-section-content">
           <QuizBlock
             title="AdaBoost Mastery Quiz"
             questions={[
               {
                 id: "q1",
-                question: "What happens to the learner weight α_m when a weak classifier has an error rate of exactly ε_m = 0.5 (random guessing)?",
+                question:
+                  "What happens to the learner weight α_m when a weak classifier has an error rate of exactly ε_m = 0.5 (random guessing)?",
                 options: [
                   "α_m becomes negative infinity",
                   "α_m becomes 0, giving the learner zero voting power",
@@ -423,7 +558,8 @@ print("Model saved to adaboost_regressor.joblib")`}
                   "The algorithm halts with an unhandled exception",
                 ],
                 correctIndex: 1,
-                explanation: "When ε_m = 0.5, (1 - ε_m) / ε_m = 0.5 / 0.5 = 1. Since ln(1) = 0, α_m = 0.5 * 0 = 0. The model is given zero say in the final ensemble.",
+                explanation:
+                  "When ε_m = 0.5, (1 - ε_m) / ε_m = 0.5 / 0.5 = 1. Since ln(1) = 0, α_m = 0.5 * 0 = 0. The model is given zero say in the final ensemble.",
               },
               {
                 id: "q2",
@@ -435,7 +571,8 @@ print("Model saved to adaboost_regressor.joblib")`}
                   "It uses L1 regularization which zeroes out features",
                 ],
                 correctIndex: 1,
-                explanation: "Because AdaBoost multiplies misclassified sample weights by exp(α_m) each round, mislabeled points (noise) will continually be misclassified, absorbing a disproportionate amount of sample weight and distorting subsequent decision boundaries.",
+                explanation:
+                  "Because AdaBoost multiplies misclassified sample weights by exp(α_m) each round, mislabeled points (noise) will continually be misclassified, absorbing a disproportionate amount of sample weight and distorting subsequent decision boundaries.",
               },
               {
                 id: "q3",
@@ -447,11 +584,13 @@ print("Model saved to adaboost_regressor.joblib")`}
                   "Random Forest always achieves higher test accuracy than AdaBoost",
                 ],
                 correctIndex: 0,
-                explanation: "Random Forest is a bagging technique focused on variance reduction through parallel decorrelated deep trees, whereas AdaBoost is a boosting technique focused on bias reduction through sequential adaptive correction.",
+                explanation:
+                  "Random Forest is a bagging technique focused on variance reduction through parallel decorrelated deep trees, whereas AdaBoost is a boosting technique focused on bias reduction through sequential adaptive correction.",
               },
               {
                 id: "q4",
-                question: "In the multiclass SAMME algorithm with K classes, what accuracy must a weak classifier achieve to receive a positive voting weight (α_m > 0)?",
+                question:
+                  "In the multiclass SAMME algorithm with K classes, what accuracy must a weak classifier achieve to receive a positive voting weight (α_m > 0)?",
                 options: [
                   "Accuracy strictly greater than 1/K (better than random chance in K classes)",
                   "Accuracy strictly greater than 50%",
@@ -459,7 +598,8 @@ print("Model saved to adaboost_regressor.joblib")`}
                   "Accuracy strictly greater than 90%",
                 ],
                 correctIndex: 0,
-                explanation: "Because α_m = ln((1 - ε_m) / ε_m) + ln(K - 1), α_m is positive whenever 1 - ε_m > 1/K. This correctly generalizes the binary condition (accuracy > 1/2) to arbitrary K-class problems.",
+                explanation:
+                  "Because α_m = ln((1 - ε_m) / ε_m) + ln(K - 1), α_m is positive whenever 1 - ε_m > 1/K. This correctly generalizes the binary condition (accuracy > 1/2) to arbitrary K-class problems.",
               },
             ]}
           />

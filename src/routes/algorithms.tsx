@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AlgorithmExplorer } from "@/components/lab/learning";
-import { ComparisonTable, Container, PageHero, SectionHeader, SectionIndex, Pill, Tabs } from "@/components/lab/primitives";
+import {
+  ComparisonTable,
+  Container,
+  PageHero,
+  SectionHeader,
+  SectionIndex,
+  Pill,
+  Tabs,
+} from "@/components/lab/primitives";
 import { MathBlock, InlineMath } from "@/components/lab/MathBlock";
 import { KeyTakeaway, WarningCallout } from "@/components/lab/PedagogicalComponents";
 import { QuizBlock } from "@/components/lab/QuizBlock";
@@ -10,9 +18,16 @@ export const Route = createFileRoute("/algorithms")({
   head: () => ({
     meta: [
       { title: "Module 05: Modern Boosting Algorithms — Boosting Lab" },
-      { name: "description", content: "Deep dive into LightGBM (GOSS, EFB), CatBoost (Ordered Boosting, Oblivious Trees), and a 5-way comparative analysis across all boosting algorithms." },
+      {
+        name: "description",
+        content:
+          "Deep dive into LightGBM (GOSS, EFB), CatBoost (Ordered Boosting, Oblivious Trees), and a 5-way comparative analysis across all boosting algorithms.",
+      },
       { property: "og:title", content: "Modern Boosting Ecosystem — Boosting Lab" },
-      { property: "og:description", content: "LightGBM, CatBoost, and 5-way algorithm comparative benchmarks." },
+      {
+        property: "og:description",
+        content: "LightGBM, CatBoost, and 5-way algorithm comparative benchmarks.",
+      },
     ],
   }),
   component: AlgorithmsPage,
@@ -50,21 +65,38 @@ function AlgorithmsPage() {
           title="LightGBM: Histogram Binning, Leaf-Wise Growth & GOSS"
           description="Introduced by Microsoft Research in 2017 (Ke et al.), LightGBM was engineered to overcome the memory and speed bottlenecks of standard tree building on massive datasets."
         />
-        <div className="max-w-4xl space-y-8 md:ml-[136px]">
+        <div className="doc-section-content space-y-8">
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="rounded border border-hairline bg-surface p-5 space-y-2">
-              <div className="font-display text-base font-semibold text-lime">Histogram-Based Split Finding (max_bin)</div>
+              <div className="font-display text-base font-semibold text-lime">
+                Histogram-Based Split Finding (max_bin)
+              </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Continuous features are discretized into integer bins (controlled by <code className="text-lime">max_bin</code>, default 255, stored as 8-bit <code className="text-foreground">uint8</code>). Instead of sorting all <InlineMath formula="N" /> data points at every split, histogram construction costs <InlineMath formula="O(K \times \text{#features})" /> rather than <InlineMath formula="O(N \times \text{#features})" />, slashing RAM by up to 80% and accelerating split finding by 8× to 15×.
+                Continuous features are discretized into integer bins (controlled by{" "}
+                <code className="text-lime">max_bin</code>, default 255, stored as 8-bit{" "}
+                <code className="text-foreground">uint8</code>). Instead of sorting all{" "}
+                <InlineMath formula="N" /> data points at every split, histogram construction costs{" "}
+                <InlineMath formula="O(K \times \text{#features})" /> rather than{" "}
+                <InlineMath formula="O(N \times \text{#features})" />, slashing RAM by up to 80% and
+                accelerating split finding by 8× to 15×.
               </p>
               <div className="rounded bg-surface-2 p-2.5 font-mono text-[11px] text-muted-foreground">
-                max_bin=255 (balanced) · max_bin=63 (high throughput) · max_bin=511 (fine continuous resolution)
+                max_bin=255 (balanced) · max_bin=63 (high throughput) · max_bin=511 (fine continuous
+                resolution)
               </div>
             </div>
             <div className="rounded border border-hairline bg-surface p-5 space-y-2">
-              <div className="font-display text-base font-semibold text-cyan">Leaf-Wise (Best-First) vs Level-Wise</div>
+              <div className="font-display text-base font-semibold text-cyan">
+                Leaf-Wise (Best-First) vs Level-Wise
+              </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Classical boosting algorithms (GBM, default XGBoost) grow trees <strong>level-wise (depth-first)</strong>, splitting all nodes at a given level simultaneously. LightGBM grows trees <strong>leaf-wise (best-first)</strong>, choosing the single leaf that produces the <em>maximum delta loss reduction</em> anywhere in the tree. While achieving lower loss with fewer splits, it requires constraining <code className="text-violet">num_leaves</code> to avoid overfitting on small datasets.
+                Classical boosting algorithms (GBM, default XGBoost) grow trees{" "}
+                <strong>level-wise (depth-first)</strong>, splitting all nodes at a given level
+                simultaneously. LightGBM grows trees <strong>leaf-wise (best-first)</strong>,
+                choosing the single leaf that produces the <em>maximum delta loss reduction</em>{" "}
+                anywhere in the tree. While achieving lower loss with fewer splits, it requires
+                constraining <code className="text-violet">num_leaves</code> to avoid overfitting on
+                small datasets.
               </p>
               <div className="rounded bg-surface-2 p-2.5 font-mono text-[11px] text-muted-foreground">
                 Note: Modern XGBoost also supports leaf-wise growth via grow_policy="lossguide".
@@ -77,16 +109,27 @@ function AlgorithmsPage() {
               Gradient-Based One-Side Sampling (GOSS)
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              In gradient boosting, data points with small gradients have already been learned accurately, while points with large gradients contribute most to the training loss. GOSS keeps all top <InlineMath formula="a \times 100\%" /> instances with large gradients, randomly samples a fraction <InlineMath formula="b" /> from instances with small gradients, and scales small-gradient samples by a factor to restore unbiased data distribution:
+              In gradient boosting, data points with small gradients have already been learned
+              accurately, while points with large gradients contribute most to the training loss.
+              GOSS keeps all top <InlineMath formula="a \times 100\%" /> instances with large
+              gradients, randomly samples a fraction <InlineMath formula="b" /> from instances with
+              small gradients, and scales small-gradient samples by a factor to restore unbiased
+              data distribution:
             </p>
 
             <MathBlock
               label="GOSS Gradient Sum Formula"
               formula="\tilde{V}_j(d) = \frac{1}{n} \left( \sum_{x_i \in A_l} g_i + \frac{1 - a}{b} \sum_{x_i \in B_l} g_i \right)"
               terms={[
-                ["A_l", "Subset of instances in split branch with large gradients (top fraction a)"],
+                [
+                  "A_l",
+                  "Subset of instances in split branch with large gradients (top fraction a)",
+                ],
                 ["B_l", "Randomly sampled subset of instances with small gradients (fraction b)"],
-                ["\\frac{1-a}{b}", "Multiplier applied to small-gradient samples to preserve overall expectation"],
+                [
+                  "\\frac{1-a}{b}",
+                  "Multiplier applied to small-gradient samples to preserve overall expectation",
+                ],
               ]}
               note="GOSS preserves the original data distribution without retraining on the full dataset, reducing computational cost while maintaining accuracy."
             />
@@ -97,7 +140,10 @@ function AlgorithmsPage() {
               Exclusive Feature Bundling (EFB)
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              High-dimensional tabular data is frequently sparse (e.g. one-hot encoded categories). Two features rarely take non-zero values simultaneously. EFB bundles mutually exclusive features into a single composite feature by adding offsets to their values, safely reducing the effective number of features without losing information.
+              High-dimensional tabular data is frequently sparse (e.g. one-hot encoded categories).
+              Two features rarely take non-zero values simultaneously. EFB bundles mutually
+              exclusive features into a single composite feature by adding offsets to their values,
+              safely reducing the effective number of features without losing information.
             </p>
           </div>
         </div>
@@ -112,13 +158,21 @@ function AlgorithmsPage() {
           title="CatBoost: Ordered Boosting & Oblivious Trees"
           description="Developed by Yandex researchers (Dorogush et al. 2017 initial release; Prokhorenkova et al. NeurIPS 2018), CatBoost mitigates prediction shift and self-target leakage, handles high-cardinality categorical features natively, and uses symmetric decision structures."
         />
-        <div className="max-w-4xl space-y-8 md:ml-[136px]">
+        <div className="doc-section-content space-y-8">
           <div>
             <h4 className="font-display text-lg font-semibold text-foreground">
               Target Leakage & Prediction Shift in Standard GBM
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              In standard gradient boosting, pseudo-residuals <InlineMath formula="r_i = -\partial L / \partial F(x_i)" /> are computed using the model trained on the exact same dataset that contains sample <InlineMath formula="i" />. This produces a subtle shift: the distribution of <InlineMath formula="r(x)|x" /> during training differs from test time. CatBoost solves this with <strong>Ordered Boosting</strong>: multiple random permutations of the dataset are maintained, and a model for predicting sample <InlineMath formula="i" /> is trained strictly on samples that precede <InlineMath formula="i" /> in that permutation.
+              In standard gradient boosting, pseudo-residuals{" "}
+              <InlineMath formula="r_i = -\partial L / \partial F(x_i)" /> are computed using the
+              model trained on the exact same dataset that contains sample{" "}
+              <InlineMath formula="i" />. This produces a subtle shift: the distribution of{" "}
+              <InlineMath formula="r(x)|x" /> during training differs from test time. CatBoost
+              solves this with <strong>Ordered Boosting</strong>: multiple random permutations of
+              the dataset are maintained, and a model for predicting sample{" "}
+              <InlineMath formula="i" /> is trained strictly on samples that precede{" "}
+              <InlineMath formula="i" /> in that permutation.
             </p>
           </div>
 
@@ -127,7 +181,9 @@ function AlgorithmsPage() {
               Ordered Target Statistics (Native Categorical Encoding)
             </h4>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Instead of naive one-hot encoding (which explodes dimensionality) or standard mean target encoding (which leaks the target and overfits), CatBoost encodes categorical features online using only the prior history of instances:
+              Instead of naive one-hot encoding (which explodes dimensionality) or standard mean
+              target encoding (which leaks the target and overfits), CatBoost encodes categorical
+              features online using only the prior history of instances:
             </p>
 
             <MathBlock
@@ -137,7 +193,10 @@ function AlgorithmsPage() {
                 ["\\sigma", "A random permutation of the training indices {1, ..., n}"],
                 ["p", "The rank/position of current sample i in permutation \\sigma"],
                 ["P", "Prior value: overall mean of the target variable across the entire dataset"],
-                ["a > 0", "Weight coefficient of the prior (smoothes categories with few observations)"],
+                [
+                  "a > 0",
+                  "Weight coefficient of the prior (smoothes categories with few observations)",
+                ],
               ]}
               note="Because the target of sample i is omitted from its own summary statistic, self-target leakage within the training permutation is eliminated. (Note: External data leakage—such as preprocessing or encoding before cross-validation splits—is a pipeline defect that no internal algorithm mechanism can prevent.)"
             />
@@ -148,14 +207,21 @@ function AlgorithmsPage() {
               Symmetric (Oblivious) Trees
             </div>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              Unlike XGBoost and LightGBM (which evaluate independent splits at each branch), CatBoost trees are <strong>symmetric</strong>: the identical feature and split threshold are applied across all nodes at the same tree depth.
+              Unlike XGBoost and LightGBM (which evaluate independent splits at each branch),
+              CatBoost trees are <strong>symmetric</strong>: the identical feature and split
+              threshold are applied across all nodes at the same tree depth.
             </p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2 text-xs">
               <div className="rounded border border-hairline/60 bg-surface-2 p-3">
-                <span className="font-semibold text-lime">Regularization Benefit:</span> Drastically restricts model search space, preventing complex idiosyncratic branch overfitting.
+                <span className="font-semibold text-lime">Regularization Benefit:</span> Drastically
+                restricts model search space, preventing complex idiosyncratic branch overfitting.
               </div>
               <div className="rounded border border-hairline/60 bg-surface-2 p-3">
-                <span className="font-semibold text-cyan">Inference Speed:</span> A symmetric tree with depth d can be evaluated as an index lookup via bitwise SIMD instructions in CPU registers: <InlineMath formula="\text{index} = \sum_{k=0}^{d-1} 2^k \cdot \mathbb{I}(x_{f_k} > \theta_k)" />.
+                <span className="font-semibold text-cyan">Inference Speed:</span> A symmetric tree
+                with depth d can be evaluated as an index lookup via bitwise SIMD instructions in
+                CPU registers:{" "}
+                <InlineMath formula="\text{index} = \sum_{k=0}^{d-1} 2^k \cdot \mathbb{I}(x_{f_k} > \theta_k)" />
+                .
               </div>
             </div>
           </div>
@@ -171,9 +237,16 @@ function AlgorithmsPage() {
           title="5-Way Comprehensive Algorithm Comparison"
           description="A rigorous comparison of AdaBoost, Gradient Boosting, XGBoost, LightGBM, and CatBoost across 9 canonical architectural dimensions."
         />
-        <div className="max-w-4xl space-y-6 md:ml-[136px]">
+        <div className="doc-section-content space-y-6">
           <ComparisonTable
-            columns={["Dimension", "AdaBoost", "GBM (Scikit-Learn)", "XGBoost", "LightGBM", "CatBoost"]}
+            columns={[
+              "Dimension",
+              "AdaBoost",
+              "GBM (Scikit-Learn)",
+              "XGBoost",
+              "LightGBM",
+              "CatBoost",
+            ]}
             rows={[
               [
                 "1. Learning Mechanism",
@@ -181,7 +254,7 @@ function AlgorithmsPage() {
                 "Functional gradient descent fitting negative loss gradients",
                 "Regularized 2nd-order Taylor expansion (gradients + Hessians)",
                 "Histogram-based gradient boosting with GOSS & EFB",
-                "Ordered functional gradient descent on random permutations"
+                "Ordered functional gradient descent on random permutations",
               ],
               [
                 "2. Loss Optimization",
@@ -189,7 +262,7 @@ function AlgorithmsPage() {
                 "First-order pseudo-residuals across differentiable losses (MSE, MAE, Deviance)",
                 "Exact second-order Newton steps via analytic leaf weight optimization w* = -G/(H+λ)",
                 "Second-order Taylor optimization on discrete integer histograms",
-                "Ordered functional gradient avoiding prediction shift on arbitrary differentiable losses"
+                "Ordered functional gradient avoiding prediction shift on arbitrary differentiable losses",
               ],
               [
                 "3. Tree Construction & Growth",
@@ -197,7 +270,7 @@ function AlgorithmsPage() {
                 "Level-wise (depth-first) regression trees",
                 "Level-wise (depth-wise) by default; leaf-wise via lossguide",
                 "Leaf-wise (best-first) maximizing loss reduction per split",
-                "Symmetric (oblivious) trees sharing splits across entire levels"
+                "Symmetric (oblivious) trees sharing splits across entire levels",
               ],
               [
                 "4. Regularization Techniques",
@@ -205,7 +278,7 @@ function AlgorithmsPage() {
                 "Shrinkage factor ν, min_samples_leaf, stochastic row subsampling",
                 "γ (min split gain), L2 leaf weight λ, L1 leaf weight α, min_child_weight",
                 "min_data_in_leaf, max_leaves constraint, feature/row subsampling, L1/L2",
-                "l2_leaf_reg penalty, random strength, structural oblivious tree symmetry"
+                "l2_leaf_reg penalty, random strength, structural oblivious tree symmetry",
               ],
               [
                 "5. Categorical Handling",
@@ -213,7 +286,7 @@ function AlgorithmsPage() {
                 "Manual encoding required (or HistGradientBoosting categorical support)",
                 "One-hot encoding, partition splits (experimental), or external Ordinal",
                 "Native optimal histogram sorting for integer categories",
-                "Native Online Ordered Target Statistics with prior smoothing"
+                "Native Online Ordered Target Statistics with prior smoothing",
               ],
               [
                 "6. Missing Value Handling",
@@ -221,7 +294,7 @@ function AlgorithmsPage() {
                 "Requires imputation (HistGradientBoosting routes NaNs to default bin)",
                 "Sparsity-aware split finding learns optimal default routing direction",
                 "Dedicated NaN histogram bin routed to branch yielding minimal loss",
-                "Treated as minimum or maximum floating-point value or dedicated split"
+                "Treated as minimum or maximum floating-point value or dedicated split",
               ],
               [
                 "7. Efficiency & Scalability",
@@ -229,7 +302,7 @@ function AlgorithmsPage() {
                 "Slow on large N due to exact sorting at every split node",
                 "Highly scalable parallel CPU & GPU exact greedy and histogram split search",
                 "Often fastest CPU training throughput on large datasets; speed depends on feature count, max_bin, and thread count",
-                "Moderate CPU training; fast GPU acceleration; ultra-low latency SIMD CPU inference"
+                "Moderate CPU training; fast GPU acceleration; ultra-low latency SIMD CPU inference",
               ],
               [
                 "8. Typical Applications",
@@ -237,7 +310,7 @@ function AlgorithmsPage() {
                 "Actuarial insurance pricing, baseline ranking (LambdaMART)",
                 "Competitive data science, credit risk modeling, tabular benchmarks",
                 "High-throughput search ranking, e-commerce CTR, massive-scale forecasting",
-                "Datasets with rich high-cardinality categoricals, low-latency scoring APIs"
+                "Datasets with rich high-cardinality categoricals, low-latency scoring APIs",
               ],
               [
                 "9. Primary Limitations",
@@ -245,12 +318,16 @@ function AlgorithmsPage() {
                 "Scales poorly to high sample counts without histogram binning",
                 "Extensive hyperparameter search space requiring careful tuning",
                 "Leaf-wise tree growth can aggressively overfit small datasets (N < 10,000)",
-                "Higher memory usage when computing high-cardinality interaction pairs on CPU"
+                "Higher memory usage when computing high-cardinality interaction pairs on CPU",
               ],
             ]}
           />
           <WarningCallout title="Benchmarking Qualification: No Universal Winner">
-            Algorithm speed and accuracy rankings are strictly context-dependent. On datasets with millions of rows, LightGBM often trains fastest on CPU; on datasets with rich high-cardinality categorical features, CatBoost typically achieves higher out-of-the-box accuracy; on GPU clusters with custom loss objectives, XGBoost provides granular second-order control. Always evaluate on your specific dataset geometry.
+            Algorithm speed and accuracy rankings are strictly context-dependent. On datasets with
+            millions of rows, LightGBM often trains fastest on CPU; on datasets with rich
+            high-cardinality categorical features, CatBoost typically achieves higher out-of-the-box
+            accuracy; on GPU clusters with custom loss objectives, XGBoost provides granular
+            second-order control. Always evaluate on your specific dataset geometry.
           </WarningCallout>
         </div>
       </Container>
@@ -264,10 +341,13 @@ function AlgorithmsPage() {
           title="Algorithm Explorer & Trait Profiles"
           description="Select any algorithm to drill down into its mechanism, strengths, limitations, and trait ratings."
         />
-        <div className="md:ml-[136px] space-y-4">
+        <div className="doc-section-content space-y-4">
           <AlgorithmExplorer detailed />
           <p className="text-xs text-muted-foreground leading-relaxed">
-            *Trait ratings shown above represent aggregate empirical heuristics across standard tabular benchmarks. In production, relative throughput and predictive accuracy depend heavily on dataset cardinality, row count, feature sparsity, and hardware optimization (SIMD CPU vs. GPU acceleration).
+            *Trait ratings shown above represent aggregate empirical heuristics across standard
+            tabular benchmarks. In production, relative throughput and predictive accuracy depend
+            heavily on dataset cardinality, row count, feature sparsity, and hardware optimization
+            (SIMD CPU vs. GPU acceleration).
           </p>
         </div>
       </Container>
@@ -281,7 +361,7 @@ function AlgorithmsPage() {
           title="When to Choose Which Algorithm?"
           description="No boosting algorithm is universally superior. Your choice should depend on dataset geometry, latency constraints, and hardware."
         />
-        <div className="max-w-4xl space-y-4 md:ml-[136px]">
+        <div className="doc-section-content space-y-4">
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded border border-hairline bg-surface p-5">
               <div className="font-mono text-xs font-semibold text-lime">Choose LightGBM If:</div>
@@ -296,8 +376,12 @@ function AlgorithmsPage() {
             <div className="rounded border border-hairline bg-surface p-5">
               <div className="font-mono text-xs font-semibold text-violet">Choose CatBoost If:</div>
               <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-                <li>• Dataset contains many high-cardinality categorical features (ZIP codes, IDs).</li>
-                <li>• You need robust out-of-the-box defaults with minimal hyperparameter tuning.</li>
+                <li>
+                  • Dataset contains many high-cardinality categorical features (ZIP codes, IDs).
+                </li>
+                <li>
+                  • You need robust out-of-the-box defaults with minimal hyperparameter tuning.
+                </li>
                 <li>• Ultra-low latency microsecond scoring is needed in production.</li>
               </ul>
             </div>
@@ -324,7 +408,7 @@ function AlgorithmsPage() {
           title="Production-Grade Implementations: LightGBM & CatBoost"
           description="Complete, reproducible implementations demonstrating native categorical handling, leaf-wise vs oblivious tree topologies, early stopping callbacks, and model persistence."
         />
-        <div className="max-w-4xl space-y-6 md:ml-[136px]">
+        <div className="doc-section-content space-y-6">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <Tabs
               tabs={[
@@ -335,7 +419,8 @@ function AlgorithmsPage() {
               onChange={setAlgoTab}
             />
             <span className="text-xs font-mono text-muted-foreground">
-              Reference: <code className="text-cyan">python python/04_lightgbm_catboost_workflow.py</code>
+              Reference:{" "}
+              <code className="text-cyan">python python/04_lightgbm_catboost_workflow.py</code>
             </span>
           </div>
 
@@ -347,7 +432,7 @@ function AlgorithmsPage() {
                   <span className="text-cyan">lightgbm &gt;= 4.0.0</span>
                 </div>
                 <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground">
-{`import numpy as np
+                  {`import numpy as np
 import pandas as pd
 import lightgbm as lgb
 from sklearn.model_selection import train_test_split
@@ -439,13 +524,29 @@ print("Model saved to lightgbm_model.txt")`}
                 <div className="panel p-4 space-y-2 border-hairline/80">
                   <div className="font-semibold text-cyan">The subsample_freq = 1 Requirement</div>
                   <p className="text-muted-foreground leading-relaxed">
-                    A notorious LightGBM trap: specifying <code className="text-foreground">subsample=0.8</code> has <strong>zero effect</strong> unless <code className="text-cyan">subsample_freq &gt; 0</code> is also explicitly passed. LightGBM defaults <code className="text-foreground">subsample_freq=0</code>, disabling row subsampling completely regardless of <code className="text-foreground">subsample</code>. Always pass <code className="text-cyan">subsample_freq=1</code> to bag rows every iteration.
+                    A notorious LightGBM trap: specifying{" "}
+                    <code className="text-foreground">subsample=0.8</code> has{" "}
+                    <strong>zero effect</strong> unless{" "}
+                    <code className="text-cyan">subsample_freq &gt; 0</code> is also explicitly
+                    passed. LightGBM defaults{" "}
+                    <code className="text-foreground">subsample_freq=0</code>, disabling row
+                    subsampling completely regardless of{" "}
+                    <code className="text-foreground">subsample</code>. Always pass{" "}
+                    <code className="text-cyan">subsample_freq=1</code> to bag rows every iteration.
                   </p>
                 </div>
                 <div className="panel p-4 space-y-2 border-hairline/80">
-                  <div className="font-semibold text-violet">num_leaves vs max_depth Relationship</div>
+                  <div className="font-semibold text-violet">
+                    num_leaves vs max_depth Relationship
+                  </div>
                   <p className="text-muted-foreground leading-relaxed">
-                    In depth-wise algorithms, <InlineMath formula="T = 2^{\text{depth}}" /> leaves are grown uniformly. In LightGBM's leaf-wise strategy, the tree greedily splits the single leaf maximizing loss reduction. A tree with <code className="text-foreground">num_leaves=31</code> can attain depth 30 if unconstrained. Pairing <code className="text-cyan">num_leaves=31</code> with a moderate <code className="text-cyan">max_depth=5</code> or <code className="text-cyan">6</code> prevents runaway asymmetric branches.
+                    In depth-wise algorithms, <InlineMath formula="T = 2^{\text{depth}}" /> leaves
+                    are grown uniformly. In LightGBM's leaf-wise strategy, the tree greedily splits
+                    the single leaf maximizing loss reduction. A tree with{" "}
+                    <code className="text-foreground">num_leaves=31</code> can attain depth 30 if
+                    unconstrained. Pairing <code className="text-cyan">num_leaves=31</code> with a
+                    moderate <code className="text-cyan">max_depth=5</code> or{" "}
+                    <code className="text-cyan">6</code> prevents runaway asymmetric branches.
                   </p>
                 </div>
               </div>
@@ -458,7 +559,7 @@ print("Model saved to lightgbm_model.txt")`}
                   <span className="text-cyan">catboost &gt;= 1.2.0</span>
                 </div>
                 <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-foreground">
-{`import numpy as np
+                  {`import numpy as np
 import pandas as pd
 from catboost import CatBoostClassifier, Pool
 from sklearn.model_selection import train_test_split
@@ -551,13 +652,21 @@ print("Model saved to catboost_model.cbm")`}
                 <div className="panel p-4 space-y-2 border-hairline/80">
                   <div className="font-semibold text-lime">Native Ordered Target Statistics</div>
                   <p className="text-muted-foreground leading-relaxed">
-                    Standard target encoding leaks the target variable <InlineMath formula="y_i" /> into the feature representation, causing severe overfitting. CatBoost solves this with <em>Ordered Target Statistics</em>: it randomly permutes the dataset and computes each sample's target statistic strictly using samples that appear <em>prior</em> to it in the random ordering, eliminating target shift entirely.
+                    Standard target encoding leaks the target variable <InlineMath formula="y_i" />{" "}
+                    into the feature representation, causing severe overfitting. CatBoost solves
+                    this with <em>Ordered Target Statistics</em>: it randomly permutes the dataset
+                    and computes each sample's target statistic strictly using samples that appear{" "}
+                    <em>prior</em> to it in the random ordering, eliminating target shift entirely.
                   </p>
                 </div>
                 <div className="panel p-4 space-y-2 border-hairline/80">
                   <div className="font-semibold text-cyan">Oblivious (Symmetric) Trees</div>
                   <p className="text-muted-foreground leading-relaxed">
-                    CatBoost builds oblivious decision trees where all nodes at depth <InlineMath formula="d" /> share the exact same split criterion <InlineMath formula="x_j &gt; c" />. This symmetric architecture provides strong regularization against overfitting and allows ultra-fast vectorized evaluation during production inference (bit-shift addressing into a flat leaf table).
+                    CatBoost builds oblivious decision trees where all nodes at depth{" "}
+                    <InlineMath formula="d" /> share the exact same split criterion{" "}
+                    <InlineMath formula="x_j &gt; c" />. This symmetric architecture provides strong
+                    regularization against overfitting and allows ultra-fast vectorized evaluation
+                    during production inference (bit-shift addressing into a flat leaf table).
                   </p>
                 </div>
               </div>
@@ -565,7 +674,9 @@ print("Model saved to catboost_model.cbm")`}
           )}
 
           <div className="panel p-4 space-y-2 text-xs border-hairline/60">
-            <h4 className="font-semibold text-foreground">Summary Comparison: Categorical Handling</h4>
+            <h4 className="font-semibold text-foreground">
+              Summary Comparison: Categorical Handling
+            </h4>
             <div className="overflow-x-auto">
               <table className="w-full text-left font-mono">
                 <thead>
@@ -579,15 +690,29 @@ print("Model saved to catboost_model.cbm")`}
                 <tbody className="divide-y divide-hairline/40 text-muted-foreground">
                   <tr>
                     <td className="py-2 pr-4 font-semibold text-foreground">LightGBM</td>
-                    <td className="py-2 pr-4"><code className="text-cyan">category</code> dtype</td>
-                    <td className="py-2 pr-4">Optimal Fisher partition (sorting bins by <InlineMath formula="\sum g / \sum h" />)</td>
-                    <td className="py-2"><code className="text-orange">subsample_freq=1</code> required for bagging</td>
+                    <td className="py-2 pr-4">
+                      <code className="text-cyan">category</code> dtype
+                    </td>
+                    <td className="py-2 pr-4">
+                      Optimal Fisher partition (sorting bins by{" "}
+                      <InlineMath formula="\sum g / \sum h" />)
+                    </td>
+                    <td className="py-2">
+                      <code className="text-orange">subsample_freq=1</code> required for bagging
+                    </td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-4 font-semibold text-foreground">CatBoost</td>
-                    <td className="py-2 pr-4">Raw <code className="text-cyan">str</code> / <code className="text-cyan">object</code></td>
-                    <td className="py-2 pr-4">Online Ordered Target Statistics + feature combinations</td>
-                    <td className="py-2">Higher training RAM on massive high-cardinality combinations</td>
+                    <td className="py-2 pr-4">
+                      Raw <code className="text-cyan">str</code> /{" "}
+                      <code className="text-cyan">object</code>
+                    </td>
+                    <td className="py-2 pr-4">
+                      Online Ordered Target Statistics + feature combinations
+                    </td>
+                    <td className="py-2">
+                      Higher training RAM on massive high-cardinality combinations
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -598,19 +723,15 @@ print("Model saved to catboost_model.cbm")`}
 
       {/* SECTION 7: QUIZ */}
       <Container className="pb-24">
-        <SectionHeader
-          id="quiz"
-          index="07"
-          eyebrow="Assessment"
-          title="Knowledge Check"
-        />
-        <div className="max-w-4xl md:ml-[136px]">
+        <SectionHeader id="quiz" index="07" eyebrow="Assessment" title="Knowledge Check" />
+        <div className="doc-section-content">
           <QuizBlock
             title="Modern Boosting Algorithms Quiz"
             questions={[
               {
                 id: "q1",
-                question: "How does LightGBM's leaf-wise (best-first) tree growth differ from XGBoost's traditional level-wise tree growth?",
+                question:
+                  "How does LightGBM's leaf-wise (best-first) tree growth differ from XGBoost's traditional level-wise tree growth?",
                 options: [
                   "Leaf-wise always splits all nodes at a given depth simultaneously",
                   "Leaf-wise splits the single leaf that yields the highest loss reduction regardless of its depth in the tree",
@@ -618,11 +739,13 @@ print("Model saved to catboost_model.cbm")`}
                   "Leaf-wise can only be used for linear regression",
                 ],
                 correctIndex: 1,
-                explanation: "Leaf-wise chooses the leaf with maximum delta loss reduction to split, achieving lower loss than depth-wise algorithms with the same number of splits.",
+                explanation:
+                  "Leaf-wise chooses the leaf with maximum delta loss reduction to split, achieving lower loss than depth-wise algorithms with the same number of splits.",
               },
               {
                 id: "q2",
-                question: "What is target leakage, and how does CatBoost's Ordered Boosting mathematically eliminate it?",
+                question:
+                  "What is target leakage, and how does CatBoost's Ordered Boosting mathematically eliminate it?",
                 options: [
                   "Target leakage occurs when test data is used in cross-validation; CatBoost prevents it with K-fold CV",
                   "Target leakage occurs when sample i's target is used to calculate its own pseudo-residual; CatBoost uses permutations where models only see samples preceding i",
@@ -630,11 +753,13 @@ print("Model saved to catboost_model.cbm")`}
                   "Target leakage is when learning rate is greater than 1.0",
                 ],
                 correctIndex: 1,
-                explanation: "In standard boosting, the model evaluating sample i was trained on data containing sample i, causing prediction shift. CatBoost creates random permutations of the dataset and ensures that the model used to estimate i's gradient is trained strictly on observations prior to i in that sequence.",
+                explanation:
+                  "In standard boosting, the model evaluating sample i was trained on data containing sample i, causing prediction shift. CatBoost creates random permutations of the dataset and ensures that the model used to estimate i's gradient is trained strictly on observations prior to i in that sequence.",
               },
               {
                 id: "q3",
-                question: "Why do CatBoost's symmetric (oblivious) trees provide an advantage in high-throughput production environments?",
+                question:
+                  "Why do CatBoost's symmetric (oblivious) trees provide an advantage in high-throughput production environments?",
                 options: [
                   "They eliminate the need for GPU servers",
                   "All nodes at depth d share the same split condition, enabling tree evaluation via bitwise SIMD operations in CPU registers without branching",
@@ -642,7 +767,8 @@ print("Model saved to catboost_model.cbm")`}
                   "They can run inside relational SQL databases without compiling",
                 ],
                 correctIndex: 1,
-                explanation: "Because the split condition at level k is identical across all nodes, each observation's leaf index can be computed directly as a binary bitmask using vector CPU instructions, resulting in sub-millisecond scoring latencies.",
+                explanation:
+                  "Because the split condition at level k is identical across all nodes, each observation's leaf index can be computed directly as a binary bitmask using vector CPU instructions, resulting in sub-millisecond scoring latencies.",
               },
             ]}
           />
